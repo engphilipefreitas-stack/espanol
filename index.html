@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Español · Flashcards</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Español">
+<meta name="theme-color" content="#58a700">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.json">
+<style>
+:root{--bg:#ffffff;--card:#ffffff;--soft:#f3f5f7;--line:#e2e6ea;--line2:#c9d0d6;--tx:#1f2a33;--tx2:#5b6873;--tx3:#8e9aa4;
+--ok:#58a700;--okbg:#d7ffb8;--oktx:#3d7a00;--bad:#ea2b2b;--badbg:#ffdfe0;--badtx:#b31f1f;--warn:#e5a100;--warnbg:#fff4cc;--warntx:#8a5f00;
+--acc:#1899d6;--accbg:#ddf4ff;--acctx:#0f6f9e;--xp:#ff9600;--gold:#ffc800;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#131f24;--card:#1a2a31;--soft:#20323a;--line:#2e434c;--line2:#3f5963;--tx:#eef3f5;--tx2:#a9b8bf;--tx3:#71858e;
+--okbg:#23391a;--oktx:#9be15d;--badbg:#3d1d1f;--badtx:#ff8a8a;--warnbg:#3a3014;--warntx:#ffd666;--accbg:#123646;--acctx:#6cc6f0}}
+:root[data-theme="dark"]{--bg:#131f24;--card:#1a2a31;--soft:#20323a;--line:#2e434c;--line2:#3f5963;--tx:#eef3f5;--tx2:#a9b8bf;--tx3:#71858e;
+--okbg:#23391a;--oktx:#9be15d;--badbg:#3d1d1f;--badtx:#ff8a8a;--warnbg:#3a3014;--warntx:#ffd666;--accbg:#123646;--acctx:#6cc6f0}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:"SF Pro Rounded",ui-rounded,"Avenir Next Rounded",-apple-system,system-ui,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%;overscroll-behavior-y:none}
+#g{max-width:640px;margin:0 auto;padding:1.25rem 1rem 3rem}
+button{font:inherit;font-weight:800;color:var(--tx);background:var(--card);border:2px solid var(--line);border-bottom-width:4px;border-radius:14px;padding:10px 18px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:active{transform:translateY(2px);border-bottom-width:2px}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.pri{background:var(--ok);border-color:#478a00;color:#fff}
+input,textarea{font:inherit;font-size:17px;width:100%;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--soft);color:var(--tx)}
+textarea{font-size:13px;font-family:ui-monospace,Menlo,monospace}
+h2{font-size:24px;font-weight:800;margin:8px 0}
+.nd{width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:21px;padding:0}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:1.25rem}
+.op{display:block;width:100%;text-align:left;margin:8px 0;font-size:16px;font-weight:600}
+.op.sel{border-color:var(--acc);background:var(--accbg);color:var(--acctx)}
+.tile{font-size:16px;font-weight:600;padding:7px 12px;margin:4px}
+.bar{height:14px;border-radius:7px;background:var(--soft);overflow:hidden;flex:1}
+.fill{height:100%;background:var(--ok);border-radius:7px;transition:width .3s}
+.fbk{border-radius:18px;padding:1rem 1.25rem;margin-top:1rem}
+.mt{background:var(--soft);border-radius:14px;padding:1rem;text-align:center}
+.sm{font-size:13px;color:var(--tx2)}
+.row{display:flex;align-items:center;gap:12px;margin-bottom:10px;padding:1rem 1.25rem}
+@media (max-width:420px){.nd{width:50px;height:50px;font-size:18px}}
+@media (prefers-reduced-motion:reduce){.fill{transition:none}}
+</style>
+</head>
+<body>
+<div id="g"></div>
+<script>
+/* =======================================================================
+   CONTEÚDO DO JOGO — edite só esta parte para incluir matéria nova.
+
+   NM   = nome de cada parte, na ordem da trilha.
+   TIP  = regra que aparece quando a pessoa erra um card daquela parte.
+   RAW  = para cada parte, uma lista de níveis. Cada nível é um texto e
+          cada linha do texto é um card, neste formato:
+
+          frase com ___ | resposta | errada1;errada2 | dica
+
+          - ___ marca a lacuna (na parte de tradução não se usa ___;
+            a frase em português fica inteira e a resposta é a tradução).
+          - várias respostas certas: separe com / (ex.: mía/la mía).
+          - a dica é opcional e aparece acima do campo.
+
+   Para criar um nível novo (mais uma coroa), acrescente mais um texto na
+   lista da parte. Para criar uma parte nova, acrescente o nome em NM,
+   a regra em TIP e a lista de níveis em RAW, sempre na mesma posição.
+   ======================================================================= */
+const NM=["Indefinido regular","Indefinido irregular","Perfecto compuesto","Indefinido x perfecto","Reflexivos","Gerúndio","al / del","Possessivos","Comparações","Tradução"];
+const TIP=["-ar: é, aste, ó, amos, aron. -er/-ir: í, iste, ió, imos, ieron. Atenção: car→qué, gar→gué, zar→cé.","Irregulares: fui, hice, dije, tuve, estuve, pude, puse, vine, traje, quise, supe, di. Dijeron e trajeron sem i. Verbos -ir que mudam a vogal: prefirió, durmió, pidió.","Particípios irregulares: hecho, dicho, visto, puesto, escrito, vuelto, roto, abierto.","Tempo terminado (ayer, anoche, el año pasado, en 2023, hace...) → indefinido. Tempo aberto (hoy, este año, esta semana, hasta ahora) ou experiência (nunca, alguna vez, ya, siempre) → perfecto.","O pronome acompanha o sujeito: me, te, se, nos, se. No perfecto o pronome vem antes de haber: me he vestido.","estar + gerúndio. leer→leyendo, ir→yendo, dormir→durmiendo, decir→diciendo, pedir→pidiendo. Pronome antes ou colado: se está duchando / está duchándose.","Só contrai a+el=al e de+el=del. Com la não contrai. Cidades, a maioria dos países e nomes próprios com El (El Salvador) não contraem.","Depois de ser: mío, tuya, nuestra. Substituindo o nome: el mío, la tuya, las mías. Depois do nome: un amigo mío.","más/menos...que · tan + adjetivo/advérbio + como · tanto/a/os/as + substantivo + como · verbo + tanto como · bueno/bien→mejor, malo/mal→peor, mayor/menor para idade · com números: más de.","Compare a ordem das palavras com o modelo e repare nas contrações e artigos."];
+const LV=[{n:"Básico",d:"8 frases, mais múltipla escolha",h:5,ty:.35},{n:"Frases novas",d:"8 frases novas",h:5,ty:.5},{n:"Mais escrita",d:"8 frases novas, mais respostas digitadas",h:5,ty:.65},{n:"Difícil",d:"8 frases novas, 4 corações",h:4,ty:.8},{n:"Lendário",d:"8 frases novas, tudo digitado, 3 corações",h:3,ty:1}];
+const RAW=[
+[`Ayer yo ___ hasta las ocho.|trabajé|trabajo;trabajaba|trabajar
+Ellos ___ en un restaurante típico.|comieron|comimos;comían|comer
+Nosotros ___ en Barranquilla dos años.|vivimos|vivieron;vivemos|vivir
+¿Tú ___ tarde al aeropuerto?|llegaste|llegastes;llegó|llegar
+Ella ___ el curso el lunes.|empezó|empezé;empieza|empezar
+Yo ___ un hotel cerca de la playa.|busqué|buscé;buscó|buscar
+Ustedes ___ el informe anoche.|escribieron|escribisteis;escribían|escribir
+Él ___ el mensaje en el avión.|leyó|leió;leó|leer
+Anoche yo ___ la cena.|preparé|preparó;preparaba|preparar
+Yo ___ al fútbol el domingo.|jugué|jugé;jugó|jugar
+Ellas ___ mucho en la fiesta.|bailaron|bailamos;bailaban|bailar
+¿Ustedes ___ la noticia?|oyeron|oieron;oyó|oír
+Yo ___ la cuenta en el restaurante.|pagué|pagé;pagó|pagar`,
+`El sábado nosotros ___ la casa.|limpiamos|limpiemos;limpiaron|limpiar
+Ella ___ un vestido nuevo.|compró|compré;compra|comprar
+¿Tú ___ la carta?|recibiste|recibistes;recibió|recibir
+Yo ___ el autobús equivocado.|tomé|tomó;tome|tomar
+Ellos ___ la puerta con cuidado.|abrieron|abrían;abrimos|abrir
+Mi padre ___ en una fábrica.|trabajó|trabajé;trabaja|trabajar
+Nosotros ___ el partido por la tele.|miramos|miraron;mirábamos|mirar
+Yo ___ temprano para el vuelo.|salí|salió;salé|salir`,
+`Yo ___ la guitarra en la fiesta.|toqué|tocé;tocó|tocar
+Yo ___ a las nueve en punto.|llegué|llegé;llegó|llegar
+Yo ___ la reunión a las diez.|empecé|empezé;empezó|empezar
+Ellos ___ el edificio en 2020.|construyeron|construieron;construyó|construir
+Ella ___ el libro en dos días.|leyó|leió;leé|leer
+¿Tú ___ el ruido anoche?|oíste|oyiste;oyó|oír
+Nosotros ___ la cuenta entre todos.|pagamos|pagemos;pagaron|pagar
+Yo ___ la foto en Instagram.|publiqué|publicé;publicó|publicar`,
+`El técnico ___ el problema rápido.|solucionó|solucioné;soluciona|solucionar
+Nosotros ___ los paneles ayer.|revisamos|revisaron;revisemos|revisar
+Yo ___ el informe al cliente.|entregué|entregé;entregó|entregar
+Los operarios ___ los cables.|cambiaron|cambiamos;cambiaban|cambiar
+¿Usted ___ el correo del lunes?|leyó|leió;leíste|leer
+Yo ___ la medición dos veces.|repetí|repití;repetió|repetir
+Ella ___ el contrato ayer.|firmó|firmé;firma|firmar
+Yo ___ con el supervisor.|almorcé|almorzé;almorzó|almorzar`,
+`Ellos ___ la verdad al final.|descubrieron|descubrimos;descubrían|descubrir
+Yo ___ el coche en la calle.|aparqué|aparcé;aparcó|aparcar
+Ella ___ el examen sin problemas.|aprobó|aprobé;aprueba|aprobar
+Ustedes ___ muy bien la presentación.|explicaron|explicamos;explicaban|explicar
+El avión ___ con retraso.|despegó|despegué;despega|despegar
+Yo ___ el café sin azúcar.|bebí|bebió;bebé|beber
+Anoche nosotros ___ en el hotel.|cenamos|cenaron;cenemos|cenar
+Tú ___ muy rápido la carrera.|corriste|corristes;corrió|correr`],
+[`Yo ___ a Cartagena el año pasado.|fui|fue;iba|ir
+La comida ___ deliciosa.|fue|fui;fuiste|ser
+Nosotros ___ muchas fotos.|hicimos|hacimos;hizimos|hacer
+Ellos no ___ entrar al museo.|pudieron|podieron;pudo|poder
+Ella me ___ la verdad.|dijo|decí;dició|decir
+¿Tú ___ que esperar mucho?|tuviste|teniste;tuvistes|tener
+Mis amigos ___ conmigo.|vinieron|venieron;vinieran|venir
+Yo ___ allí tres días.|estuve|esté;estuvo|estar
+Nosotros ___ el atardecer desde el barco.|vimos|veímos;vemos|ver
+Ellos ___ comida para todos.|trajeron|trajieron;traieron|traer
+Ellos me ___ la verdad.|dijeron|dijieron;decieron|decir
+¿Dónde ___ las llaves?|pusiste|poniste;pusistes|poner
+Él no ___ venir a la reunión.|quiso|querió;quisó|querer
+Ella ___ al médico el martes.|fue|fui;iba|ir`,
+`El año pasado ellos ___ a España.|fueron|fuimos;iban|ir
+Yo ___ la mesa para la cena.|puse|poní;pusé|poner
+Ella ___ mucho frío en Bogotá.|tuvo|tenió;tuve|tener
+Nosotros ___ en la oficina hasta tarde.|estuvimos|estamos;estuvemos|estar
+¿Qué ___ ustedes el fin de semana?|hicieron|hacieron;hicimos|hacer
+Yo no ___ ir a la fiesta.|pude|podí;pudo|poder
+Tú ___ la noticia antes que yo.|supiste|sabiste;supistes|saber
+Ellos ___ tarde a la reunión.|vinieron|venieron;vinimos|venir`,
+`Yo ___ la verdad a mi jefe.|dije|decí;dijé|decir
+Nosotros ___ regalos para todos.|trajimos|traimos;trajemos|traer
+Ella ___ el coche en el garaje.|puso|ponió;pusó|poner
+¿Tú ___ a la playa ayer?|fuiste|fuistes;fue|ir
+Ellos ___ que salir corriendo.|tuvieron|tenieron;tuvimos|tener
+El concierto ___ increíble.|fue|fueron;fui|ser
+Yo ___ hacer todo a tiempo.|quise|querí;quiso|querer
+Mi hermano ___ a verme el domingo.|vino|venió;vine|venir`,
+`Los niños no ___ nada.|dijeron|dijieron;decieron|decir
+Yo ___ el trabajo en una hora.|hice|hací;hize|hacer
+Ellos ___ en Cartagena una semana.|estuvieron|estuvimos;estaron|estar
+¿Por qué no ___ tú a la reunión?|viniste|veniste;vinistes|venir
+El jefe ___ un aviso importante.|dio|dió;daba|dar
+Nosotros ___ la película dos veces.|vimos|veímos;vieron|ver
+Yo le ___ un regalo a mi madre.|di|dí;dé|dar
+Ellas ___ los documentos a la oficina.|trajeron|trajieron;traieron|traer`,
+`¿Cuándo ___ tú de la noticia?|supiste|sabiste;supistes|saber
+El técnico no ___ reparar el inversor.|pudo|podió;pude|poder
+Nosotros ___ que cancelar el viaje.|tuvimos|tenimos;tuvemos|tener
+Ella ___ la maleta en el taxi.|puso|ponió;pusó|poner
+Yo ___ al aeropuerto en taxi.|fui|fue;iba|ir
+Ellos ___ muy amables con nosotros.|fueron|fuimos;sieron|ser
+Ayer nosotros ___ lo que pasó.|dijimos|dijemos;decimos|decir
+Mis padres ___ quedarse en casa.|prefirieron|preferieron;prefirimos|preferir`],
+[`Esta semana yo ___ muchísimo.|he trabajado|trabajé;ha trabajado|trabajar
+¿Tú ya ___ esa película?|has visto|has veído;has vido|ver
+Ella nunca ___ en Brasil.|ha estado|he estado;ha sido|estar
+Nosotros ___ muchas cosas hoy.|hemos hecho|hemos hacido;habemos hecho|hacer
+Ellos ya ___ el correo.|han escrito|han escribido;ha escrito|escribir
+Hoy yo ___ el teléfono.|he roto|he rompido;ha roto|romper
+¿Ustedes ___ de viaje?|han vuelto|han volvido;han volvieron|volver
+Yo todavía no le ___ nada.|he dicho|he decido;he dijo|decir
+¿Quién ___ la ventana?|ha abierto|ha abrido;he abierto|abrir
+Nosotros ya ___ la mesa.|hemos puesto|hemos ponido;hemos pusto|poner
+Este mes ___ mucho.|ha llovido|ha llovió;ha lloviendo|llover`,
+`Este año nosotros ___ mucho.|hemos viajado|viajamos;habemos viajado|viajar
+¿Ya ___ tú la tarea?|has terminado|has terminando;ha terminado|terminar
+Ellos nunca ___ paella.|han comido|han comiendo;ha comido|comer
+Hoy yo ___ mucho café.|he tomado|he tomando;ha tomado|tomar
+Ella ya ___ el vuelo.|ha reservado|he reservado;ha reservando|reservar
+Nosotros todavía no ___ nada.|hemos decidido|hemos decidiendo;han decidido|decidir
+¿Ustedes ___ alguna vez en Europa?|han estado|han sido;hemos estado|estar
+Esta mañana yo ___ temprano.|he salido|he salió;ha salido|salir`,
+`¿Quién ___ la puerta?|ha abierto|ha abrido;he abierto|abrir
+Yo ya ___ la carta.|he escrito|he escribido;ha escrito|escribir
+Ellos ___ la verdad.|han dicho|han decido;han dichos|decir
+Nosotros ___ la mesa.|hemos puesto|hemos ponido;han puesto|poner
+El perro ___ el jarrón.|ha roto|ha rompido;he roto|romper
+¿Tú ___ el partido?|has visto|has veído;ha visto|ver
+Mis abuelos ya ___ de viaje.|han vuelto|han volvido;hemos vuelto|volver
+Yo ___ todo lo posible.|he hecho|he hacido;ha hecho|hacer`,
+`Esta semana ___ tres informes.|he escrito|he escribido;ha escrito|escribir, yo
+Todavía no ___ los resultados.|hemos visto|hemos veído;han visto|ver, nosotros
+El cliente ya ___ el contrato.|ha firmado|ha firmando;he firmado|firmar
+¿Ustedes ya ___ las pruebas?|han hecho|han hacido;hemos hecho|hacer
+Hoy ___ muchas cosas.|han pasado|ha pasado;han pasando|pasar
+Nunca ___ nada parecido.|he visto|he veído;ha visto|ver, yo
+La empresa ___ nuevas reglas.|ha puesto|ha ponido;han puesto|poner
+Ella todavía no ___ a la oficina.|ha vuelto|ha volvido;he vuelto|volver`,
+`¿Alguna vez ___ una mentira?|has dicho|has decido;ha dicho|decir, tú
+Este mes ___ mucho en la planta.|hemos trabajado|hemos trabajando;habemos trabajado|trabajar, nosotros
+Los precios ___ mucho este año.|han subido|han subiendo;ha subido|subir
+Yo nunca ___ en avión privado.|he volado|he volando;ha volado|volar
+¿Qué ___ hoy en el trabajo?|has hecho|has hacido;ha hecho|hacer, tú
+Ella ___ una novela.|ha escrito|ha escribido;he escrito|escribir
+Ya ___ las ventanas.|he abierto|he abrido;ha abierto|abrir, yo
+Nosotros ___ la llave.|hemos perdido|hemos perdiendo;han perdido|perder`],
+[`Este año ___ mucho.|he viajado|viajé|este año = tempo aberto
+El verano pasado ___ a Santa Marta.|fui|he ido|el verano pasado = terminado
+Hoy ___ a las seis.|me he levantado|me levanté|hoy = tempo aberto
+Ayer ___ muy tarde.|cenamos|hemos cenado|ayer = terminado
+¿Alguna vez ___ San Andrés?|has visitado|visitaste|alguna vez = experiência
+En 2023 ___ a Colombia.|me mudé|me he mudado|data fechada
+Hace dos semanas ___ a mis padres.|visité|he visitado|hace + tempo = terminado
+Nunca ___ paella.|he comido|comí|nunca = experiência
+Anoche ___ una película.|vimos|hemos visto|anoche = terminado
+Esta semana ___ tres libros.|he leído|leí|esta semana = tempo aberto
+El lunes pasado ___ al dentista.|fui|he ido|dia passado específico`,
+`Ayer por la tarde ___ al cine.|fui|he ido|ayer = terminado
+Esta tarde ___ con mi jefe.|he hablado|hablé|esta tarde = tempo aberto
+Ya ___ la película tres veces.|he visto|vi|ya + experiência
+El mes pasado ___ un coche nuevo.|compré|he comprado|el mes pasado = terminado
+¿Todavía no ___ el informe?|has terminado|terminaste|todavía no = aberto
+En 2019 ___ en Bogotá.|viví|he vivido|data fechada
+Últimamente ___ mucho.|he trabajado|trabajé|últimamente = aberto
+Anteayer ___ a mi hermano.|vi|he visto|anteayer = terminado`,
+`Este fin de semana ___ mucho.|he descansado|descansé|este fin de semana = aberto
+La semana pasada ___ enfermo.|estuve|he estado|la semana pasada = terminado
+¿___ alguna vez en un crucero?|has viajado|viajaste|alguna vez = experiência
+El domingo ___ con mis padres.|comí|he comido|el domingo = dia passado
+Hasta ahora todo ___ bien.|ha salido|salió|hasta ahora = aberto
+Hace un año ___ de trabajo.|cambié|he cambiado|hace + tempo = terminado
+Nunca ___ tan cansado.|he estado|estuve|nunca = experiência
+Aquel día ___ muy nervioso.|estuve|he estado|aquel día = terminado`,
+`Esta mañana ___ el tren de las siete.|he tomado|tomé|esta mañana = aberto
+En julio ___ a Medellín.|viajé|he viajado|mês passado específico
+Todavía no ___ la noticia.|he leído|leí|todavía no = aberto
+Ayer a las ocho ___ la reunión.|empezó|ha empezado|hora passada = terminado
+Este verano ___ poco.|he dormido|dormí|este verano = aberto
+Ya ___ a Colombia dos veces.|he venido|vine|ya + vezes = experiência
+El año 2022 ___ muy difícil.|fue|ha sido|ano fechado
+Siempre ___ ir a Japón.|he querido|quise|siempre até agora`,
+`Anoche ___ una llamada rara.|recibí|he recibido|anoche = terminado
+Hoy ___ en tres reuniones.|he estado|estuve|hoy = aberto
+¿Qué ___ el lunes pasado?|hiciste|has hecho|el lunes pasado = terminado
+En toda mi vida nunca ___ algo así.|he visto|vi|experiência de vida
+Cuando llegué, ___ a llover.|empezó|ha empezado|sequência no passado
+En este siglo ___ muchos avances.|ha habido|hubo|este siglo = aberto
+Hace cinco minutos ___ tu mensaje.|leí|he leído|hace + tempo = terminado
+Esta semana todavía no ___ al gimnasio.|he ido|fui|esta semana + todavía no`],
+[`Ayer yo ___ a las cinco.|me levanté|me levantó;levanté|levantarse
+Ella ___ antes de salir.|se duchó|se duché;me duchó|ducharse
+Nosotros ___ muy tarde.|nos acostamos|nos acostemos;se acostamos|acostarse
+¿Tú ___ con el ruido?|te despertaste|se despertaste;te despiertaste|despertarse
+Ellos ___ muchísimo.|se divirtieron|se divertieron;se divirtieran|divertirse
+Hoy yo ___ muy rápido.|me he vestido|me vestido;he me vestido|vestirse, perfecto
+Ustedes ___ en un hotel pequeño.|se quedaron|os quedaron;se quedaran|quedarse
+Yo ___ en el centro de la ciudad.|me perdí|me perdió;me perdé|perderse
+Él ___ sin decir nada.|se fue|se iba;me fue|irse
+Nosotros ___ en la playa.|nos bañamos|se bañamos;nos bañemos|bañarse
+¿Por qué ___ tan temprano?|te fuiste|se fuiste;te fuistes|irse`,
+`Anoche nosotros ___ temprano.|nos dormimos|nos dormemos;se dormimos|dormirse
+Ella ___ el pelo antes de salir.|se lavó|se lavé;me lavó|lavarse
+¿Tú ___ en la reunión?|te aburriste|se aburriste;te aburristes|aburrirse
+Yo ___ los dientes después de cenar.|me cepillé|me cepilló;se cepillé|cepillarse
+Ellos ___ de la noticia.|se enteraron|se enteramos;nos enteraron|enterarse
+Él ___ en la silla.|se sentó|se sientó;me sentó|sentarse
+Ustedes ___ muy tarde ayer.|se acostaron|se acuestaron;os acostaron|acostarse
+Yo ___ del nombre de la calle.|me olvidé|me olvidó;se olvidé|olvidarse`,
+`Hoy nosotros ___ temprano.|nos hemos levantado|hemos nos levantado;se hemos levantado|levantarse, perfecto
+Ella ___ con su novio el año pasado.|se casó|se casé;me casó|casarse
+Yo ___ mucho con la película.|me reí|me rió;me reé|reírse
+Ellos ___ al ver el precio.|se sorprendieron|se sorprendimos;se sorprendían|sorprenderse
+¿Por qué ___ tan tarde?|te levantaste|se levantaste;te levantastes|levantarse, tú
+Mi hija ___ la chaqueta.|se puso|se ponió;se pusó|ponerse
+Nosotros ___ en el parque.|nos encontramos|nos encontremos;se encontramos|encontrarse
+Yo ___ muy nervioso en el examen.|me puse|me poní;me pusé|ponerse`,
+`Esta semana yo ___ muy cansado.|me he sentido|me he sentiendo;he me sentido|sentirse, perfecto
+Ella ___ del error enseguida.|se dio cuenta|se dió cuenta;me dio cuenta|darse cuenta
+Ellos ___ en el hotel por la lluvia.|se quedaron|se quedamos;os quedaron|quedarse
+Yo ___ en el primer intento.|me equivoqué|me equivocé;me equivocó|equivocarse
+¿Ustedes ___ en la fiesta?|se divirtieron|se divertieron;se divirtieran|divertirse
+Él ___ de su familia en el aeropuerto.|se despidió|se despedió;se despidé|despedirse
+Nosotros ___ en la cola una hora.|nos quedamos|se quedamos;nos quedemos|quedarse
+Tú ___ muy bien para la fiesta.|te vestiste|te vestistes;te vestió|vestirse`,
+`Ellos ___ a Colombia en 2021.|se mudaron|se mudamos;se mudaban|mudarse
+Yo nunca ___ en esta ciudad.|me he perdido|me he perdiendo;he me perdido|perderse, perfecto
+Ella ___ enferma después del viaje.|se puso|se ponió;se pusó|ponerse
+¿Te ___ hoy?|has afeitado|has afeitando;ha afeitado|afeitarse, perfecto
+El niño ___ de la bicicleta.|se cayó|se caió;me cayó|caerse
+Nosotros ___ de hacer la reserva.|nos olvidamos|nos olvidemos;se olvidamos|olvidarse
+Yo ___ cuando vi el precio.|me asusté|me asustó;se asusté|asustarse
+Ustedes ___ a tiempo.|se despertaron|se despiertaron;os despertaron|despertarse`],
+[`Ahora yo ___ español.|estoy estudiando|estoy estudiendo;estaba estudiar|estudiar
+Cuando llamaste, yo ___.|estaba durmiendo|estaba dormiendo;estoy durmiendo|dormir
+Ellos ___ cuando llegamos.|estaban cenando|estaban cenendo;están cenando|cenar
+Ella ___ ahora.|se está duchando/está duchándose|está se duchando;se está duchándose|ducharse
+Llevo dos años ___ en Colombia.|viviendo|viviento;vivendo|vivir
+Sigue ___ en la costa.|lloviendo|lluviendo;llovendo|llover
+Ayer pasé toda la tarde ___.|leyendo|leiendo;leendo|leer
+Estamos ___ al aeropuerto.|yendo|iendo;ido|ir
+¿Qué estás ___?|diciendo|deciendo;dicendo|decir
+El niño está ___ la puerta.|abriendo|abrindo;abierto|abrir
+Creo que me estoy ___.|perdiendo|perdendo;perdido|perderse`,
+`Ahora nosotros ___ la cena.|estamos preparando|estamos preparendo;estábamos preparar|preparar
+Ella ___ por teléfono cuando entré.|estaba hablando|estaba hablendo;está hablando|hablar
+¿Qué ___ tú ahora?|estás haciendo|estás haciento;estás hacendo|hacer
+Los niños ___ en el jardín.|están jugando|están juegando;están jugendo|jugar
+Yo ___ la película cuando se fue la luz.|estaba viendo|estaba veiendo;estaba vendo|ver
+Sigo ___ en la misma empresa.|trabajando|trabajendo;trabajado|trabajar
+Llevamos una hora ___.|esperando|esperendo;esperado|esperar
+Ella ___ mucho últimamente.|está durmiendo|está dormiendo;está durmendo|dormir`,
+`El técnico ___ los paneles ahora.|está revisando|está revisendo;estaba revisar|revisar
+Yo ___ café cuando sonó el teléfono.|estaba bebiendo|estaba bebendo;estaba beviendo|beber
+Ellos ___ español desde enero.|están aprendiendo|están aprendendo;están aprendido|aprender
+¿Me ___ la verdad?|estás diciendo|estás deciendo;estás dicendo|decir, tú
+Ella ___ el pelo ahora.|se está secando/está secándose|está se secando;se está secándose|secarse
+Seguimos ___ noticias.|recibiendo|recibendo;recibido|recibir
+Pasé la mañana ___ correos.|escribiendo|escribendo;escrito|escribir
+El agua ___ ahora.|está hirviendo|está herviendo;está hirvendo|hervir`,
+`Cuando llegué, todos ___.|estaban durmiendo|estaban dormiendo;están durmiendo|dormir
+Mi madre ___ la cena ahora.|está preparando|está preparendo;estaba preparar|preparar
+Llevo tres meses ___ en el gimnasio.|entrenando|entrenendo;entrenado|entrenar
+La gente ___ del concierto.|está saliendo|está saliento;está salindo|salir
+Yo ___ cuando me llamaste.|me estaba duchando/estaba duchándome|estaba me duchando;me estaba duchándome|ducharse
+¿Por qué ___?|te estás riendo/estás riéndote|te estás reiendo;estás te riendo|reírse, tú
+El precio sigue ___.|subiendo|subendo;subido|subir
+Ellos ___ el edificio desde 2023.|están construyendo|están construiendo;están construendo|construir`,
+`Ella ___ un libro muy interesante.|está leyendo|está leiendo;está leendo|leer
+Nosotros ___ cuando empezó a llover.|estábamos caminando|estábamos caminendo;estamos caminado|caminar
+El bebé ___ toda la noche.|estuvo llorando|estuvo llorendo;estaba llorado|llorar
+¿Qué ___ tú?|estás pidiendo|estás pediendo;estás pidendo|pedir
+Mis amigos ___ a la fiesta.|están viniendo|están veniendo;están vinendo|venir
+Sigo ___ lo mismo.|pensando|piensando;pensado|pensar
+Ellos ___ cuando los vi.|se estaban vistiendo/estaban vistiéndose|se estaban vestiendo;estaban se vistiendo|vestirse
+Ella se fue ___.|corriendo|correndo;corrido|correr`],
+[`Voy ___ aeropuerto.|al|a el;del
+Salimos ___ hotel a las ocho.|del|de el;al
+Regresamos ___ playa muy cansados.|de la|del;a la
+La maleta ___ profesor es azul.|del|de el;al
+Fuimos ___ Cartagena en bus.|a|al;a la
+Las fotos ___ viaje son increíbles.|del|de el;de la
+Volvimos ___ Perú ayer.|de|del;al
+Llegamos ___ museo tarde.|al|a el;del
+Vamos ___ estación de tren.|a la|al;del
+El precio ___ hotel es alto.|del|de el;de la
+Viajé ___ México en mayo.|a|al;del`,
+`Vamos ___ cine esta noche.|al|a el;del
+Vengo ___ oficina ahora.|de la|del;a la
+Hablamos ___ proyecto nuevo.|del|de el;al
+Llamé ___ director.|al|a el;del
+El sabor ___ café es fuerte.|del|de el;de la
+Subimos ___ montaña.|a la|al;de la
+Salgo ___ trabajo a las seis.|del|de el;al
+Viajamos ___ Colombia.|a|al;a la`,
+`La llave ___ coche está aquí.|del|de el;al
+Fui ___ supermercado.|al|a el;del
+Regresé ___ Bogotá anoche.|de|del;de la
+Entramos ___ edificio por atrás.|al|a el;del
+La puerta ___ habitación está abierta.|de la|del;a la
+Le di el regalo ___ niño.|al|a el;del
+Vuelvo ___ trabajo cansado.|del|de el;al
+Nos acercamos ___ puerta.|a la|al;de la`,
+`El informe ___ ingeniero está listo.|del|de el;de la
+Mandé el correo ___ cliente.|al|a el;del
+Llegué ___ aeropuerto a tiempo.|al|a el;del
+Me acuerdo ___ viaje.|del|de el;al
+Salimos ___ reunión a las cinco.|de la|del;a la
+Voy ___ Brasil en diciembre.|a|al;a la
+Hoy vi ___ presidente en la tele.|al|a el;del
+El final ___ partido fue increíble.|del|de el;al`,
+`Vino ___ mercado con frutas.|del|de el;al
+Ayudé ___ vecino con la mudanza.|al|a el;del
+Esta es la casa ___ señor García.|del|de el;de la
+Fuimos ___ playa en taxi.|a la|al;de la
+Viajé ___ El Salvador el año pasado.|a|al;del|nome próprio com El não contrai
+El sonido ___ mar me relaja.|del|de el;de la
+Le pregunté ___ camarero.|al|a el;del
+Vengo ___ gimnasio.|del|de el;al`],
+[`Esta maleta es ___.|mía|mi;la mía|de mí
+¿Esos pasaportes son ___?|suyos/vuestros|sus;suyo|de ustedes
+Mi casa es grande, pero ___ es más pequeña.|la tuya|tuya;tu|de ti
+Esa cámara no es ___.|nuestra|nuestro;la nuestro|de nosotros
+Tus fotos son bonitas, ¿dónde están ___?|las mías|mías;mis|de mí
+El vuelo de ellos salió tarde, ___ salió puntual.|el nuestro|nuestro;la nuestra|de nosotros
+Un amigo ___ me recomendó el hotel.|mío|mi;el mío|de mí
+Este coche es ___.|suyo|su;el suyo|de él
+Mis maletas están aquí, ¿dónde están ___?|las tuyas|tuyas;tus|de ti
+Una prima ___ vive en Bogotá.|mía|mi;la mía|de mí`,
+`Este asiento es ___.|tuyo|tu;el tuyo|de ti
+Estas llaves son ___.|nuestras|nuestros;las nuestras|de nosotros
+Mi coche es rojo, ___ es blanco.|el suyo|suyo;su|de ella
+Esa idea fue ___.|mía|mi;la mía|de mí
+Tu hotel es caro, ___ es barato.|el nuestro|nuestro;la nuestra|de nosotros
+¿Esta chaqueta es ___?|tuya|tu;la tuya|de ti
+Unos primos ___ viven en Cali.|míos|mis;los míos|de mí
+Los problemas ___ no son míos.|tuyos|tus;los tuyos|de ti`,
+`Mis hijos y ___ juegan juntos.|los tuyos|tuyos;tus|de ti
+Esta no es mi maleta, ___ es negra.|la mía|mía;mi|de mí
+Ese ordenador es ___.|suyo|su;el suyo|de él
+Nuestra casa es vieja, ___ es nueva.|la suya|suya;su|de ellos
+Una amiga ___ trabaja en Madrid.|nuestra|nuestro;la nuestra|de nosotros
+Sus notas son buenas, ___ son mejores.|las mías|mías;mis|de mí
+¿De quién es este libro? Es ___.|mío|mi;el mío|de mí
+Tus padres y ___ se conocen.|los míos|míos;mis|de mí`,
+`Un proyecto ___ ganó un premio.|nuestro|nuestra;el nuestro|de nosotros
+Estas fotos son ___.|suyas|sus;las suyas|de ellas
+Mi opinión es diferente de ___.|la tuya|tuya;tu|de ti
+Tu jefe es simpático, ___ no.|el mío|mío;mi|de mí
+Esos zapatos son ___.|tuyos|tus;los tuyos|de ti
+Nuestros vecinos son ruidosos, ___ son tranquilos.|los suyos|suyos;sus|de ellos
+Es culpa ___.|mía|mi;la mía|de mí
+Esta casa es ___.|nuestra|nuestro;la nuestra|de nosotros`,
+`Tu equipo ganó y ___ perdió.|el mío|mío;mi|de mí
+Unos amigos ___ vienen a cenar.|suyos|sus;los suyos|de ella
+Mi móvil no funciona, ¿me prestas ___?|el tuyo|tuyo;tu|de ti
+Aquellas maletas son ___.|nuestras|nuestros;las nuestras|de nosotros
+Los resultados ___ fueron peores.|suyos|sus;los suyos|de ellos
+La decisión es ___.|tuya|tu;la tuya|de ti
+Nuestra planta produce más que ___.|la suya|suya;su|de ellos
+Querido amigo ___: ¿cómo estás?|mío|mi;el mío|de mí`],
+[`El avión es ___ rápido que el autobús.|más|tan;mejor
+Este hotel es ___ bueno como el otro.|tan|tanto;más|igualdade
+Este viaje fue ___ que el anterior.|mejor|más bueno;más mejor|bueno
+Tengo ___ fotos como tú.|tantas|tan;tantos|igualdade
+Fue el ___ viaje de mi vida.|mejor|más bueno;más mejor|superlativo de bueno
+Gasté ___ 500 dólares en el viaje.|más de|más que;tan|mais que
+Este restaurante es ___ que el otro.|peor|más malo;menos|malo
+Mi maleta es ___ grande que la tuya.|más|tan;tanto
+Hay ___ turistas como el año pasado.|tantos|tantas;tan|igualdade
+Ella habla español ___ bien como tú.|tan|tanto;tantos|igualdade`,
+`Madrid es ___ grande que Sevilla.|más|tan;mayor
+Mi coche es ___ rápido como el tuyo.|tan|tanto;más|igualdade
+Hoy hace ___ calor que ayer.|más|tan;tanto
+Él trabaja ___ como yo.|tanto|tan;tantos|igualdade com verbo
+Este café es ___ que el de ayer.|peor|más malo;menos malo|malo
+Hay ___ de 100 personas.|más|mucho;tan|com números
+Ella es la ___ de la clase.|mejor|más buena;más mejor|superlativo de bueno
+Tengo ___ dinero como tú.|tanto|tan;tanta|igualdade`,
+`Mi hermana es ___ que yo.|mayor|más mayor;tan mayor|idade, mais velha
+Mi hermano es ___ que yo.|menor|más menor;tan menor|idade, mais novo
+Esta es la ___ película del año.|peor|más mala;menos buena|superlativo de malo
+Tenemos ___ problemas como antes.|tantos|tantas;tan|igualdade
+Este ejercicio es ___ fácil que el otro.|menos|tan;menor|inferioridade
+Pagué ___ de lo que pensaba.|más|mayor;tanto
+El tren es ___ cómodo como el avión.|tan|tanto;más|igualdade
+Ella tiene ___ experiencia que yo.|más|mayor;tanta|superioridade`,
+`Hay ___ gente como ayer.|tanta|tanto;tan|igualdade
+Esta planta es la ___ grande del país.|más|mayor;tan|superlativo
+Él gana ___ que su jefe.|menos|menor;tan|inferioridade
+Mi casa es ___ que la tuya.|más pequeña/menor|más pequeño;tan pequeña|pequeño
+No tengo ___ de 20 dólares.|más|mayor;tanto|com números
+Nadie cocina ___ que mi abuela.|mejor|más bien;más bueno|bien
+Este año trabajé ___ que el año pasado.|menos|menor;tan|inferioridade
+Es el hotel ___ caro de la ciudad.|más|mayor;tan|superlativo`,
+`Ella baila ___ que yo.|mejor|más bien;más buena|bien
+Este es el ___ momento para viajar.|mejor|más bueno;más mejor|superlativo de bueno
+Gastamos ___ de lo previsto.|menos|menor;tanto|inferioridade
+Tengo ___ amigas como tú.|tantas|tantos;tan|igualdade
+Canta ___ que antes.|peor|más mal;más malo|mal
+Es ___ inteligente como su padre.|tan|tanto;más|igualdade
+Llegaron ___ de mil personas.|más|mayor;tantas|com números
+El problema es ___ grave de lo que pensábamos.|más|mayor;tan|superioridade`],
+[`Ontem eu acordei cedo e me arrumei rapidamente.|Ayer me desperté temprano y me arreglé rápidamente|levanté;pronto
+Você já visitou a Colômbia?|¿Ya has visitado Colombia?|visitó;la
+Esta viagem foi melhor do que a do ano passado.|Este viaje fue mejor que el del año pasado|más;la
+Essa mala é minha, a sua está ali.|Esa maleta es mía, la tuya está allí|mi;tu
+Ela está tirando fotos da praia.|Ella está sacando fotos de la playa|del;tirando
+Nós fomos ao aeroporto e depois nos perdemos na cidade.|Fuimos al aeropuerto y después nos perdimos en la ciudad|a;el
+Hoje eu me levantei às seis.|Hoy me he levantado a las seis|estoy;los
+Nós nunca estivemos no Brasil.|Nunca hemos estado en Brasil|sido;el
+Eles estavam jantando quando chegamos.|Ellos estaban cenando cuando llegamos|están;cenaron`,
+`Eu comprei uma mala nova.|Compré una maleta nueva|compro;mala
+Ela nunca esteve no México.|Ella nunca ha estado en México|era;el
+Nós estamos jantando agora.|Estamos cenando ahora|cenamos;ahorita
+Meu voo é mais caro que o seu.|Mi vuelo es más caro que el tuyo|tu;tan
+Eles foram à praia ontem.|Ellos fueron a la playa ayer|al;iban
+Eu me levantei às sete.|Me levanté a las siete|levantó;los
+Você já comeu arepa?|¿Ya has comido arepa?|comes;ha
+Esse passaporte é seu?|¿Ese pasaporte es tuyo?|tu;tuya`,
+`Nós nos divertimos muito na festa.|Nos divertimos mucho en la fiesta|divertemos;muy
+Ela disse a verdade.|Ella dijo la verdad|dició;el
+Hoje eu trabalhei muito.|Hoy he trabajado mucho|trabajando;muy
+Estou lendo um livro.|Estoy leyendo un libro|leendo;uno
+Fomos ao museu de ônibus.|Fuimos al museo en autobús|a;de
+Esta praia é tão bonita quanto aquela.|Esta playa es tan bonita como aquella|tanto;que
+Eles trouxeram comida.|Ellos trajeron comida|trajieron;la
+Eu me perdi no centro.|Me perdí en el centro|perdió;al`,
+`Nós tivemos que esperar duas horas.|Tuvimos que esperar dos horas|tenimos;de
+Você já viu esse filme?|¿Ya has visto esa película?|vido;filme
+Ela está se vestindo.|Ella se está vistiendo/Ella está vistiéndose|vestiendo;es
+Minha casa é menor que a sua.|Mi casa es más pequeña que la tuya/Mi casa es menor que la tuya|tan;tu
+Ontem eu fui ao supermercado.|Ayer fui al supermercado|a;iba
+Eles ainda não voltaram.|Ellos todavía no han vuelto|volvido;ya
+As chaves são nossas.|Las llaves son nuestras|nuestros;las
+Eu pus a mesa.|Puse la mesa|poní;el`,
+`Quando você ligou, eu estava dormindo.|Cuando llamaste, yo estaba durmiendo/Cuando llamaste, estaba durmiendo|dormiendo;llamó
+Nunca comi nada tão gostoso.|Nunca he comido nada tan rico/Nunca comí nada tan rico|tanto;comí
+Esse foi o melhor dia da minha vida.|Ese fue el mejor día de mi vida|más;del
+Ela se casou no ano passado.|Ella se casó el año pasado|casé;en
+Gastei mais de mil dólares.|Gasté más de mil dólares|que;tanto
+Nós voltamos do Peru ontem.|Volvimos de Perú ayer/Volvimos del Perú ayer|del;al
+Eles se despediram no aeroporto.|Ellos se despidieron en el aeropuerto|despedieron;al
+Já fizemos tudo.|Ya hemos hecho todo/Ya lo hemos hecho todo|hacido;todos`]];;
+/* ===================== FIM DO CONTEÚDO ================================ */
+
+const LVMETA=[{n:"Básico",d:"mais múltipla escolha",h:5,ty:.35},{n:"Frases novas",d:"frases novas",h:5,ty:.5},{n:"Mais escrita",d:"mais respostas digitadas",h:5,ty:.65},{n:"Difícil",d:"4 corações",h:4,ty:.8},{n:"Lendário",d:"tudo digitado, 3 corações",h:3,ty:1}];
+const lvm=i=>LVMETA[Math.min(i,LVMETA.length-1)];
+const MAX=p=>RAW[p].length;
+const TOTLV=RAW.reduce((a,l)=>a+l.length,0);
+const C=[];RAW.forEach((lvs,p)=>lvs.forEach((t,lv)=>t.trim().split("\n").forEach((l,k)=>{const f=l.split("|");if(!f[1])return;C.push({id:p+"-"+lv+"-"+k,p,lv,s:f[0].trim(),a:f[1].split("/").map(x=>x.trim()),d:f[2]?f[2].split(";").map(x=>x.trim()):[],h:(f[3]||"").trim()})})));
+const TRAD=C.reduce((m,c)=>(m[c.p]=m[c.p]||!c.s.includes("___"),m),{});
+const n=s=>s.toLowerCase().replace(/[¿?¡!.,;:]/g," ").replace(/\s+/g," ").trim();
+const na=s=>n(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const words=s=>s.replace(/[¿?¡!.,]/g,"").split(/\s+/);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const PR=["¡Muy bien!","¡Perfecto!","¡Eso es!","¡Excelente!","¡Genial!"];
+const EMO=["🦜","🐬","🌵","⚡","🍀","🔥","🐨","🎧"];
+
+/* ---------- contas e memória local ---------- */
+const MEM={};let OK=false;try{localStorage.setItem("fe:t","1");OK=localStorage.getItem("fe:t")==="1";localStorage.removeItem("fe:t")}catch(e){OK=false}
+const BOX=OK?localStorage:{getItem:k=>(k in MEM?MEM[k]:null),setItem:(k,v)=>{MEM[k]=v},removeItem:k=>{delete MEM[k]}};
+const LS={get(k,d){try{const v=BOX.getItem(k);return(v===null||v===undefined)?d:JSON.parse(v)}catch(e){return d}},
+set(k,v){try{BOX.setItem(k,JSON.stringify(v));return OK}catch(e){return false}},
+del(k){try{BOX.removeItem(k)}catch(e){}}};
+const WARN='<div class="card" style="border-color:var(--warn);background:var(--warnbg);color:var(--warntx);margin-bottom:1rem;padding:1rem"><div style="font-weight:800;margin-bottom:4px">⚠️ Modo sem memória</div><div style="font-size:14px;line-height:1.5">Este navegador não está guardando dados para este arquivo. O progresso vale só enquanto o app estiver aberto. Abra o arquivo pelo Safari (Arquivos → tocar no arquivo) ou exporte o progresso antes de fechar.</div></div>';
+const users=()=>LS.get("fe:users",[]);
+const fresh=()=>({cr:{},err:{},att:{},xp:0,un:0});
+async function hsh(pin,salt){const s=salt+":"+pin;
+try{if(window.crypto&&crypto.subtle){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}}catch(e){}
+let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return "f"+h.toString(16)}
+let me=null,st=fresh(),L=null,scr="auth",tmp={};
+const G=document.getElementById("g");
+const E=id=>st.err[id]||0;const CR=p=>st.cr[p]||0;
+function save(){if(!me)return;const r=LS.set("fe:prog:"+me.id,st);if(!r&&OK)toast("Não consegui salvar o progresso neste navegador")}
+function load(id){const p=LS.get("fe:prog:"+id,null);st=p?Object.assign(fresh(),p):fresh();if(!st.cr||Array.isArray(st.cr)){const o=st.cr||[];st.cr={};o.forEach((v,i)=>{if(v)st.cr[i]=v})}}
+function toast(m){const t=document.createElement("div");t.textContent=m;t.style.cssText="position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--tx);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:800;font-size:14px;z-index:9;max-width:90%;text-align:center";document.body.appendChild(t);setTimeout(()=>t.remove(),2600)}
+
+/* ---------- telas de conta ---------- */
+function auth(){scr="auth";L=null;window.scrollTo(0,0);const us=users();
+let h=`${OK?"":WARN}<div style="text-align:center;padding:2rem 0 1.5rem"><div style="font-size:52px">🦜</div><h2 style="margin:6px 0 2px">Español</h2><p class="sm" style="margin:0">Flashcards com coroas, corações e revisão de erros</p></div>`;
+if(us.length){h+=`<div class="sm" style="margin-bottom:8px;font-weight:800">Entrar como</div>`+us.map(u=>`<div class="card row" style="cursor:pointer" data-u="${esc(u.id)}"><div style="font-size:28px">${u.emoji}</div><div style="flex:1;min-width:0"><div style="font-weight:800">${esc(u.name)}</div><div class="sm">${crownsOf(u.id)} coroas</div></div><div style="color:var(--tx3);font-size:20px">›</div></div>`).join("")}
+h+=`<button id="new" class="pri" style="width:100%;margin-top:${us.length?"1rem":"0"}">Criar conta</button>
+<p class="sm" style="text-align:center;margin-top:1.5rem;line-height:1.5">As contas e o progresso ficam gravados só neste aparelho.<br>Para usar em outro, exporte e importe o progresso pelo menu.</p>`;
+G.innerHTML=h;
+G.querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>login(b.dataset.u));
+document.getElementById("new").onclick=signup}
+function crownsOf(id){const p=LS.get("fe:prog:"+id,null);if(!p||!p.cr)return 0;return Object.values(p.cr).reduce((a,b)=>a+b,0)}
+function login(id){scr="auth";const u=users().find(x=>x.id===id);if(!u)return auth();
+G.innerHTML=`<div style="padding:2rem 0 1rem;text-align:center"><div style="font-size:52px">${u.emoji}</div><h2>Olá, ${esc(u.name)}</h2><p class="sm" style="margin:0">Digite seu PIN de 4 dígitos</p></div>
+<input id="pin" type="password" inputmode="numeric" maxlength="8" placeholder="••••" style="text-align:center;letter-spacing:8px;font-size:24px">
+<p id="e" style="color:var(--bad);font-weight:800;text-align:center;min-height:22px;margin:8px 0"></p>
+<div style="display:flex;gap:8px"><button id="bk" style="flex:1">Voltar</button><button id="ok" class="pri" style="flex:2">Entrar</button></div>
+<div style="text-align:center;margin-top:2rem"><button id="dl" style="font-size:13px;color:var(--tx2)">Esqueci o PIN</button></div>`;
+const pin=document.getElementById("pin"),e=document.getElementById("e");pin.focus({preventScroll:true});
+const go=async()=>{const h=await hsh(pin.value,u.salt);if(h===u.hash){me=u;LS.set("fe:session",u.id);load(u.id);home()}else{e.textContent="PIN incorreto";pin.value="";pin.focus()}};
+document.getElementById("ok").onclick=go;pin.onkeydown=ev=>{if(ev.key==="Enter")go()};
+document.getElementById("bk").onclick=auth;
+document.getElementById("dl").onclick=function(){if(this.dataset.c){LS.set("fe:users",users().filter(x=>x.id!==u.id));LS.del("fe:prog:"+u.id);auth();toast("Conta apagada")}else{this.dataset.c="1";this.textContent="Sem PIN não dá para recuperar. Tocar de novo apaga a conta e o progresso.";this.style.color="var(--bad)"}}}
+function signup(){scr="auth";tmp.emo=EMO[Math.floor(Math.random()*EMO.length)];
+const draw=()=>{G.innerHTML=`<div style="padding:1.5rem 0 1rem"><h2 style="margin:0">Criar conta</h2><p class="sm" style="margin:4px 0 0">Fica salva só neste aparelho</p></div>
+<div class="sm" style="font-weight:800;margin-bottom:6px">Avatar</div><div style="margin-bottom:1rem">${EMO.map(e=>`<button data-e="${e}" style="font-size:24px;padding:6px 10px;margin:0 6px 6px 0;${e===tmp.emo?"border-color:var(--acc);background:var(--accbg)":""}">${e}</button>`).join("")}</div>
+<div class="sm" style="font-weight:800;margin-bottom:6px">Nome</div><input id="nm" maxlength="20" placeholder="Seu nome" value="${esc(tmp.nm||"")}" style="margin-bottom:1rem">
+<div class="sm" style="font-weight:800;margin-bottom:6px">PIN de 4 dígitos</div><input id="pin" type="password" inputmode="numeric" maxlength="8" placeholder="••••" style="letter-spacing:6px">
+<p id="e" style="color:var(--bad);font-weight:800;min-height:22px;margin:8px 0"></p>
+<div style="display:flex;gap:8px"><button id="bk" style="flex:1">Voltar</button><button id="ok" class="pri" style="flex:2">Criar</button></div>`;
+G.querySelectorAll("[data-e]").forEach(b=>b.onclick=()=>{tmp.nm=document.getElementById("nm").value;tmp.emo=b.dataset.e;draw()});
+document.getElementById("bk").onclick=auth;
+document.getElementById("ok").onclick=async()=>{const nm=document.getElementById("nm").value.trim(),pin=document.getElementById("pin").value.trim(),e=document.getElementById("e");
+if(nm.length<2)return e.textContent="Escreva um nome";
+if(!/^\d{4,8}$/.test(pin))return e.textContent="O PIN precisa ter de 4 a 8 números";
+if(users().some(u=>u.name.toLowerCase()===nm.toLowerCase()))return e.textContent="Já existe uma conta com esse nome";
+const salt=Math.random().toString(36).slice(2),u={id:"u"+Date.now().toString(36),name:nm,emoji:tmp.emo,salt,hash:await hsh(pin,salt)};
+LS.set("fe:users",users().concat([u]));me=u;LS.set("fe:session",u.id);
+const old=LS.get("flashcards-espanhol-v2",null);
+if(old&&!LS.get("fe:legacy",false)){LS.set("fe:legacy",true);const cr={};(old.cr||[]).forEach((v,i)=>{if(v)cr[i]=v});st=Object.assign(fresh(),{err:old.err||{},att:old.att||{},xp:old.xp||0,un:old.un||0,cr});save();toast("Progresso antigo deste aparelho foi importado")}
+else{st=fresh();save()}
+home()}};
+draw()}
+function menu(){scr="menu";window.scrollTo(0,0);
+G.innerHTML=`<div style="display:flex;align-items:center;gap:12px;margin-bottom:1.25rem"><button id="bk" aria-label="Voltar" style="border:none;padding:4px 8px;font-size:22px;color:var(--tx3)">←</button><div><div class="sm">Conta</div><h2 style="margin:0">${me.emoji} ${esc(me.name)}</h2></div></div>
+<div class="card row"><div style="flex:1"><div style="font-weight:800">Trocar de conta</div><div class="sm">Volta para a tela de entrada</div></div><button id="out">Sair</button></div>
+<div class="card row"><div style="flex:1"><div style="font-weight:800">Levar para outro aparelho</div><div class="sm">Copie o código e cole no outro</div></div><button id="ex">Exportar</button></div>
+<div class="card row"><div style="flex:1"><div style="font-weight:800">Importar progresso</div><div class="sm">Cole aqui o código exportado</div></div><button id="im">Importar</button></div>
+<div id="box"></div>
+<div class="card row" style="border-color:var(--badbg)"><div style="flex:1"><div style="font-weight:800">Zerar progresso</div><div class="sm">Apaga coroas, XP e erros desta conta</div></div><button id="rs" style="color:var(--bad)">Zerar</button></div>
+<p class="sm" style="text-align:center;margin-top:2rem;line-height:1.5">${C.length} cards · ${NM.length} partes · ${TOTLV} níveis</p>`;
+document.getElementById("bk").onclick=home;
+document.getElementById("out").onclick=()=>{LS.del("fe:session");me=null;auth()};
+const box=document.getElementById("box");
+document.getElementById("ex").onclick=()=>{const code=btoa(unescape(encodeURIComponent(JSON.stringify(st))));
+box.innerHTML=`<div class="card" style="margin-bottom:10px"><div style="font-weight:800;margin-bottom:6px">Seu código</div><textarea id="tt" rows="5" readonly>${esc(code)}</textarea><button id="cp" style="margin-top:8px">Copiar</button></div>`;
+document.getElementById("tt").select();document.getElementById("cp").onclick=()=>{const t=document.getElementById("tt");t.select();try{document.execCommand("copy")}catch(e){}if(navigator.clipboard)navigator.clipboard.writeText(t.value).catch(()=>{});toast("Código copiado")}};
+document.getElementById("im").onclick=()=>{box.innerHTML=`<div class="card" style="margin-bottom:10px"><div style="font-weight:800;margin-bottom:6px">Cole o código</div><textarea id="tt" rows="5" placeholder="Código exportado no outro aparelho"></textarea><button id="cf" class="pri" style="margin-top:8px">Importar</button></div>`;
+document.getElementById("cf").onclick=()=>{try{const d=JSON.parse(decodeURIComponent(escape(atob(document.getElementById("tt").value.trim()))));if(!d||typeof d!=="object")throw 0;st=Object.assign(fresh(),d);save();toast("Progresso importado");home()}catch(e){toast("Código inválido")}}};
+document.getElementById("rs").onclick=function(){if(this.dataset.c){st=fresh();save();home();toast("Progresso zerado")}else{this.dataset.c="1";this.textContent="Confirmar"}}}
+
+/* ---------- trilha ---------- */
+const crowns=k=>Array.from({length:Math.min(k||0,5)},()=>"👑").join("")||"";
+function home(){scr="home";L=null;window.scrollTo(0,0);
+const tot=NM.reduce((a,_,p)=>a+CR(p),0);
+const tErr=C.filter(c=>E(c.id)>0).length;
+const weak=NM.map((m,p)=>{const cs=C.filter(c=>c.p===p);const e=cs.reduce((s,c)=>s+E(c.id),0),a=cs.reduce((s,c)=>s+(st.att[c.id]||0),0);return{m,e,r:a?Math.min(1,e/a):0}}).filter(x=>x.e>0).sort((x,y)=>y.r-x.r).slice(0,4);
+let h=`${OK?"":WARN}<div style="display:flex;gap:14px;align-items:center;margin-bottom:1.25rem;font-size:17px;font-weight:800"><span style="color:var(--xp)">⚡ ${st.xp}</span><span style="color:var(--warn)">👑 ${tot}/${TOTLV}</span><button id="me" style="margin-left:auto;padding:6px 12px;font-size:15px">${me.emoji} ${esc(me.name.split(" ")[0])}</button></div>
+<div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px 6px;margin-bottom:0.5rem">`;
+NM.forEach((m,p)=>{const lk=p>st.un,k=CR(p),mx=MAX(p);const sty=lk?"background:var(--soft);color:var(--tx3)":k>=mx?"background:var(--gold);color:#6b4d00;border-color:#d9a900":k>0?"background:var(--ok);color:#fff;border-color:#478a00":"background:var(--acc);color:#fff;border-color:#1280b4";
+h+=`<div style="display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center"><button class="nd" data-p="${p}" style="${sty}" aria-label="Parte ${p+1}: ${m}">${lk?"🔒":p+1}</button><div style="font-size:12px;color:var(--tx2);line-height:1.25;font-weight:600">${m}</div>${!lk?`<div style="font-size:12px;color:var(--warn);font-weight:800">👑 ${k}/${mx}</div>`:""}</div>`});
+h+=`</div><p id="msg" class="sm" style="text-align:center;min-height:20px;margin:0 0 1rem"></p><div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><div><div style="font-weight:800;font-size:17px">🎯 Treinar meus erros</div><div class="sm">${tErr?tErr+" cards com erro, os mais errados vêm primeiro":"Os cards que você errar nas lições aparecem aqui"}</div></div>${tErr?'<button id="tr" class="pri">Treinar</button>':""}</div>`;
+if(weak.length)h+=`<div style="margin-top:1rem">`+weak.map(w=>`<div style="display:flex;align-items:center;gap:10px;font-size:14px;margin:8px 0"><span style="width:140px;font-weight:600">${w.m}</span><div class="bar"><div class="fill" style="width:${Math.round(w.r*100)}%;background:var(--bad)"></div></div><span style="width:44px;text-align:right;color:var(--bad);font-weight:800">${Math.round(w.r*100)}%</span></div>`).join("")+`<div class="sm">Taxa de erro por parte</div></div>`;
+G.innerHTML=h+`</div>`;
+G.querySelectorAll(".nd").forEach(b=>b.onclick=()=>{const p=+b.dataset.p;if(p<=st.un)part(p);else document.getElementById("msg").textContent=`Ganhe a primeira coroa da parte ${st.un+1} para desbloquear`});
+const tr=document.getElementById("tr");if(tr)tr.onclick=()=>start("t");
+document.getElementById("me").onclick=menu}
+function part(p){scr="part";window.scrollTo(0,0);const k=CR(p),mx=MAX(p);
+let h=`<div style="display:flex;align-items:center;gap:12px;margin-bottom:1rem"><button id="bk" aria-label="Voltar" style="border:none;padding:4px 8px;font-size:22px;color:var(--tx3)">←</button><div><div class="sm">Parte ${p+1}</div><h2 style="margin:0">${NM[p]}</h2></div></div>
+<div style="font-size:26px;letter-spacing:2px">${crowns(k)||'<span class="sm" style="font-size:14px">Nenhuma coroa ainda</span>'}</div><p class="sm" style="margin:6px 0 1.25rem;font-size:14px">${k>=mx?"Parte dominada. Refaça qualquer nível para treinar.":`${k} de ${mx} coroas. Cada coroa libera um nível com frases novas.`}</p>`;
+RAW[p].forEach((t,i)=>{const v=lvm(i),done=i<k,cur=i===k,q=t.trim().split("\n").length;
+h+=`<div class="card row" style="${!done&&!cur?"opacity:.5;":""}${cur?"border-color:var(--acc);":""}"><div style="font-size:24px;width:34px;text-align:center">${done?"👑":cur?"⭐":"🔒"}</div><div style="flex:1;min-width:0"><div style="font-weight:800">Nível ${i+1} · ${v.n}</div><div class="sm">${q} frases · ${v.d}</div></div>${done?`<button data-l="${i}">Refazer</button>`:cur?`<button data-l="${i}" class="pri">${i?"Ganhar coroa":"Começar"}</button>`:""}</div>`});
+h+=`<div class="card" style="background:var(--soft);border-color:var(--soft);margin-top:1rem"><div style="font-weight:800;margin-bottom:4px">💡 Regra da parte</div><div style="font-size:14px;line-height:1.5">${TIP[p]}</div></div>`;
+G.innerHTML=h;document.getElementById("bk").onclick=home;G.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>start(p,+b.dataset.l))}
+
+/* ---------- lição ---------- */
+function start(p,lv){const pool=p==="t"?C.filter(c=>E(c.id)>0):C.filter(c=>c.p===p&&c.lv===lv);if(!pool.length)return toast("Esse nível ainda não tem frases");
+const cards=pool.map(c=>({c,w:E(c.id)*3+Math.random()*2})).sort((x,y)=>y.w-x.w).slice(0,p==="t"?10:8).map(x=>x.c);
+L={p,lv,q:sh(cards),tot:cards.length,done:0,h:p==="t"?5:lvm(lv).h,combo:0,wrong:0,xp:0,miss:new Set()};window.scrollTo(0,0);card()}
+function card(){if(!L.q.length)return fin();const c=L.q[0];const seen=(st.att[c.id]||0)>0;const ty=lvm(c.lv).ty;
+const trad=TRAD[c.p];
+if(!c.d.length&&!trad)L.m="ty";else if(trad)L.m=c.lv>=3?"ty":"tl";else if(c.d.length<2)L.m=Math.random()<.5?"ty":"ch";else L.m=Math.random()<(seen?Math.min(1,ty+.3):ty)?"ty":"ch";
+L.sel=null;L.tl=[];L.typed="";L.ans=false;L.bank=L.m==="tl"?sh(words(c.a[0]).concat(c.d)):null;L.opts=L.m==="ch"?sh([c.a[0],...c.d]):null;draw()}
+function draw(){scr="lesson";const c=L.q[0];const pr=Math.round(L.done/L.tot*100);const trad=TRAD[c.p];
+let h=`<div style="display:flex;align-items:center;gap:12px;margin-bottom:1.25rem"><button id="x" aria-label="Sair" style="border:none;padding:4px 8px;font-size:20px;color:var(--tx3)">✕</button><div class="bar"><div class="fill" style="width:${pr}%"></div></div><span style="color:var(--bad);font-size:17px;font-weight:800">❤️ ${L.h}</span>${L.combo>=3?`<span style="color:var(--xp);font-size:17px;font-weight:800">🔥 ${L.combo}</span>`:""}</div>`;
+const ttl=L.m==="ch"?"Escolha a forma correta":L.m==="tl"?"Monte a tradução":trad?"Traduza para o espanhol":"Escreva a resposta";
+h+=`<div class="card"><div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:10px"><span class="sm">${L.p==="t"?"Revisão · ":""}Parte ${c.p+1} · Nível ${c.lv+1}</span>${E(c.id)?`<span style="font-size:12px;font-weight:800;background:var(--badbg);color:var(--badtx);padding:2px 8px;border-radius:8px">errou ${E(c.id)}x</span>`:""}</div><div style="font-size:15px;color:var(--tx2);margin-bottom:8px;font-weight:600">${ttl}</div>`;
+if(trad){h+=`<div style="font-size:21px;font-weight:800;margin-bottom:1rem">${c.s}</div>`;
+if(L.m==="tl")h+=`<div style="min-height:56px;border-bottom:2px solid var(--line);padding:4px 0;margin-bottom:12px">${L.tl.map((w,i)=>`<button class="tile" data-t="${i}">${L.bank[w]}</button>`).join("")}</div><div>${L.bank.map((w,i)=>`<button class="tile" data-b="${i}" style="${L.tl.includes(i)?"visibility:hidden":""}">${w}</button>`).join("")}</div>`;
+else h+=`<input id="in" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Escreva em espanhol">`}
+else{const blank=L.ans?`<span style="color:${L.res==="bad"?"var(--bad)":"var(--ok)"}">${c.a[0]}</span>`:`<span style="display:inline-block;min-width:80px;border-bottom:3px solid var(--line2)">&nbsp;</span>`;
+const showH=c.h&&!(L.m==="ch"&&c.lv>=2&&!L.ans&&!/,/.test(c.h)&&c.h.length>16);
+h+=`<div style="font-size:21px;font-weight:800;line-height:1.5;margin-bottom:${showH?6:16}px">${c.s.replace("___",blank)}</div>`+(showH?`<div style="font-size:14px;color:var(--acctx);margin-bottom:16px;font-weight:600">💡 ${c.h}</div>`:"");
+if(L.m==="ch")h+=L.opts.map((o,i)=>{let s="";if(L.ans){if(o===c.a[0])s="border-color:var(--ok);background:var(--okbg);color:var(--oktx)";else if(i===L.sel)s="border-color:var(--bad);background:var(--badbg);color:var(--badtx)"}return `<button class="op${!L.ans&&L.sel===i?" sel":""}" data-o="${i}" style="${s}">${i+1}. ${o}</button>`}).join("");
+else h+=`<input id="in" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Digite aqui">`}
+h+=`</div>`;
+if(!L.ans)h+=`<div style="display:flex;align-items:center;gap:12px;margin-top:1rem"><span id="er" style="font-size:14px;color:var(--bad);margin-right:auto;font-weight:600"></span><button id="ck" class="pri">Verificar</button></div>`;
+else{const bg=L.res==="ok"?"okbg":L.res==="warn"?"warnbg":"badbg",tx=L.res==="ok"?"oktx":L.res==="warn"?"warntx":"badtx",bc=L.res==="ok"?"ok":L.res==="warn"?"warn":"bad";
+h+=`<div class="fbk" style="background:var(--${bg});color:var(--${tx})"><div style="font-weight:800;font-size:18px">${L.res==="bad"?"✗":"✓"} ${L.msg}</div>${L.res!=="ok"?`<div style="margin-top:6px;font-size:15px;font-weight:600">Resposta: ${c.a.join(" / ")}</div>`:""}${L.res==="bad"?`<div style="margin-top:8px;font-size:14px">${TIP[c.p]}</div><div style="font-size:13px;margin-top:6px;opacity:.85">Esse card volta no fim da lição.</div>`:""}<div style="display:flex;justify-content:flex-end;margin-top:12px"><button id="go" style="background:var(--${bc});border-color:var(--${bc});color:#fff">Continuar</button></div></div>`}
+G.innerHTML=h;
+G.querySelector("#x").onclick=()=>L.p==="t"?home():part(L.p);
+G.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{if(L.ans)return;L.sel=+b.dataset.o;draw()});
+G.querySelectorAll("[data-b]").forEach(b=>b.onclick=()=>{if(L.ans)return;L.tl.push(+b.dataset.b);draw()});
+G.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{if(L.ans)return;L.tl.splice(+b.dataset.t,1);draw()});
+const ck=G.querySelector("#ck");if(ck)ck.onclick=check;const g=G.querySelector("#go");if(g)g.onclick=go;
+const inp=G.querySelector("#in");if(inp){if(L.ans){inp.value=L.typed;inp.readOnly=true}else{inp.focus({preventScroll:true});inp.oninput=()=>{G.querySelector("#er").textContent=""}}}}
+function err(m){const e=G.querySelector("#er");if(e)e.textContent=m}
+function check(){const c=L.q[0];let v;
+if(L.m==="ch"){if(L.sel===null)return err("Escolha uma opção");v=L.opts[L.sel]}
+else if(L.m==="ty"){v=G.querySelector("#in").value;if(!v.trim())return err("Digite uma resposta");L.typed=v}
+else{if(!L.tl.length)return err("Monte a frase primeiro");v=L.tl.map(i=>L.bank[i]).join(" ")}
+const r=c.a.some(a=>n(a)===n(v))?"ok":(L.m==="ty"&&c.a.some(a=>na(a)===na(v)))?"warn":"bad";
+st.att[c.id]=(st.att[c.id]||0)+1;L.res=r;L.ans=true;
+if(r!=="bad"){L.done++;L.combo++;const gn=10+(L.combo>=3?5:0)+c.lv*2;L.xp+=gn;st.xp+=gn;if(L.p==="t")st.err[c.id]=Math.max(0,E(c.id)-1);L.msg=r==="ok"?PR[Math.floor(Math.random()*PR.length)]+` +${gn} XP`:"Quase! Confira o acento"}
+else{st.err[c.id]=E(c.id)+1;L.h--;L.combo=0;L.wrong++;L.miss.add(c.id);L.msg="Não foi dessa vez"}
+save();draw()}
+function go(){const c=L.q.shift();if(L.res==="bad")L.q.push(c);if(L.h<=0)return fail();card()}
+function fail(){scr="end";const p=L.p,lv=L.lv;G.innerHTML=`<div style="text-align:center;padding:2rem 0"><div style="font-size:48px">💔</div><h2>Acabaram os corações</h2><p class="sm" style="margin:0 0 1.25rem;font-size:15px">Os cards que você errou já foram para o treino de erros.</p><div style="display:flex;gap:8px;justify-content:center"><button id="hm">${p==="t"?"Início":"Voltar"}</button><button id="rt" class="pri">Tentar de novo</button></div></div>`;
+document.getElementById("hm").onclick=()=>p==="t"?home():part(p);document.getElementById("rt").onclick=()=>start(p,lv)}
+function fin(){scr="end";window.scrollTo(0,0);const p=L.p,lv=L.lv;let unl=false,crown=false;
+if(p!=="t"){if(lv===CR(p)&&CR(p)<MAX(p)){st.cr[p]=CR(p)+1;crown=true}if(p===st.un&&st.un<NM.length-1&&CR(p)>=1){st.un++;unl=true}}save();
+const k=p==="t"?0:CR(p),mx=p==="t"?0:MAX(p);const acc=Math.round(L.tot/(L.tot+L.wrong)*100);const miss=[...L.miss].map(id=>C.find(c=>c.id===id));
+let top=`<div style="font-size:48px">🏆</div><h2>${p==="t"?"Revisão completa":"Lição completa"}</h2>`;
+if(crown)top=`<div style="font-size:26px;letter-spacing:2px">${crowns(k)}</div><h2>${k>=mx?"Parte dominada!":`Coroa ${k} de ${mx} conquistada`}</h2><p class="sm" style="margin:0;font-size:15px">${NM[p]}</p>`;
+else if(p!=="t")top+=`<p class="sm" style="margin:0;font-size:15px">Nível já concluído, sem coroa nova</p>`;
+G.innerHTML=`<div style="text-align:center;padding:0.5rem 0 1rem">${top}${unl?`<p style="color:var(--ok);margin:8px 0 0;font-weight:800">Parte ${p+2} desbloqueada: ${NM[p+1]}</p>`:""}</div>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:1rem"><div class="mt"><div class="sm">XP</div><div style="font-size:26px;font-weight:800;color:var(--xp)">+${L.xp}</div></div><div class="mt"><div class="sm">Precisão</div><div style="font-size:26px;font-weight:800">${acc}%</div></div><div class="mt"><div class="sm">Erros</div><div style="font-size:26px;font-weight:800;color:var(--bad)">${L.wrong}</div></div></div>
+${p!=="t"&&k<mx?`<div class="card" style="border-color:var(--acc);display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:1rem"><div style="flex:1;min-width:180px"><div style="font-weight:800">👑 Ganhar mais uma coroa</div><div class="sm">Nível ${k+1} · ${lvm(k).n}: ${lvm(k).d}</div></div><button id="mc" class="pri">Treinar mais</button></div>`:""}
+${miss.length?`<div class="card"><div style="font-weight:800;margin-bottom:8px">Para revisar</div>${miss.map(c=>`<div style="font-size:15px;padding:8px 0;border-top:2px solid var(--line)">${TRAD[c.p]?c.s+' → <b style="color:var(--bad)">'+c.a[0]+"</b>":c.s.replace("___",'<b style="color:var(--bad)">'+c.a[0]+"</b>")}</div>`).join("")}</div>`:""}
+<div style="display:flex;gap:8px;justify-content:center;margin-top:1.25rem;flex-wrap:wrap"><button id="hm">Início</button>${C.some(c=>E(c.id)>0)?'<button id="tr">Treinar erros</button>':""}${unl?`<button id="nx">Começar parte ${p+2}</button>`:""}</div>`;
+document.getElementById("hm").onclick=home;const tr=document.getElementById("tr");if(tr)tr.onclick=()=>start("t");const nx=document.getElementById("nx");if(nx)nx.onclick=()=>start(p+1,0);const mc=document.getElementById("mc");if(mc)mc.onclick=()=>start(p,k)}
+document.addEventListener("keydown",e=>{if(scr!=="lesson"||!L)return;if(e.key==="Enter"){e.preventDefault();L.ans?go():check()}else if(L.m==="ch"&&!L.ans&&/^[1-4]$/.test(e.key)&&+e.key<=L.opts.length){L.sel=+e.key-1;draw()}});
+(function(){const sid=LS.get("fe:session",null),u=users().find(x=>x.id===sid);if(u){me=u;load(u.id);home()}else auth()})();
+</script>
+<script>
+/* registra o service worker: e o que faz o app abrir sem internet */
+if("serviceWorker" in navigator)window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})});
+</script>
+</body>
+</html>
