@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Español · Flashcards</title>
+<title>Flashcards · Español e Inglês</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -68,10 +68,11 @@ h2{font-size:24px;font-weight:800;margin:8px 0}
    lista da parte. Para criar uma parte nova, acrescente o nome em NM,
    a regra em TIP e a lista de níveis em RAW, sempre na mesma posição.
    ======================================================================= */
-const NM=["Indefinido regular","Indefinido irregular","Perfecto compuesto","Indefinido x perfecto","Reflexivos","Gerúndio","al / del","Possessivos","Comparações","Tradução"];
-const TIP=["-ar: é, aste, ó, amos, aron. -er/-ir: í, iste, ió, imos, ieron. Atenção: car→qué, gar→gué, zar→cé.","Irregulares: fui, hice, dije, tuve, estuve, pude, puse, vine, traje, quise, supe, di. Dijeron e trajeron sem i. Verbos -ir que mudam a vogal: prefirió, durmió, pidió.","Particípios irregulares: hecho, dicho, visto, puesto, escrito, vuelto, roto, abierto.","Tempo terminado (ayer, anoche, el año pasado, en 2023, hace...) → indefinido. Tempo aberto (hoy, este año, esta semana, hasta ahora) ou experiência (nunca, alguna vez, ya, siempre) → perfecto.","O pronome acompanha o sujeito: me, te, se, nos, se. No perfecto o pronome vem antes de haber: me he vestido.","estar + gerúndio. leer→leyendo, ir→yendo, dormir→durmiendo, decir→diciendo, pedir→pidiendo. Pronome antes ou colado: se está duchando / está duchándose.","Só contrai a+el=al e de+el=del. Com la não contrai. Cidades, a maioria dos países e nomes próprios com El (El Salvador) não contraem.","Depois de ser: mío, tuya, nuestra. Substituindo o nome: el mío, la tuya, las mías. Depois do nome: un amigo mío.","más/menos...que · tan + adjetivo/advérbio + como · tanto/a/os/as + substantivo + como · verbo + tanto como · bueno/bien→mejor, malo/mal→peor, mayor/menor para idade · com números: más de.","Compare a ordem das palavras com o modelo e repare nas contrações e artigos."];
-const LV=[{n:"Básico",d:"8 frases, mais múltipla escolha",h:5,ty:.35},{n:"Frases novas",d:"8 frases novas",h:5,ty:.5},{n:"Mais escrita",d:"8 frases novas, mais respostas digitadas",h:5,ty:.65},{n:"Difícil",d:"8 frases novas, 4 corações",h:4,ty:.8},{n:"Lendário",d:"8 frases novas, tudo digitado, 3 corações",h:3,ty:1}];
-const RAW=[
+const CURSOS=[
+{id:"es",nome:"Espanhol",emoji:"🦜",desc:"Indefinido, perfecto, reflexivos, gerúndio, possessivos e comparações",
+NM:["Indefinido regular","Indefinido irregular","Perfecto compuesto","Indefinido x perfecto","Reflexivos","Gerúndio","al / del","Possessivos","Comparações","Tradução"],
+TIP:["-ar: é, aste, ó, amos, aron. -er/-ir: í, iste, ió, imos, ieron. Atenção: car→qué, gar→gué, zar→cé.","Irregulares: fui, hice, dije, tuve, estuve, pude, puse, vine, traje, quise, supe, di. Dijeron e trajeron sem i. Verbos -ir que mudam a vogal: prefirió, durmió, pidió.","Particípios irregulares: hecho, dicho, visto, puesto, escrito, vuelto, roto, abierto.","Tempo terminado (ayer, anoche, el año pasado, en 2023, hace...) → indefinido. Tempo aberto (hoy, este año, esta semana, hasta ahora) ou experiência (nunca, alguna vez, ya, siempre) → perfecto.","O pronome acompanha o sujeito: me, te, se, nos, se. No perfecto o pronome vem antes de haber: me he vestido.","estar + gerúndio. leer→leyendo, ir→yendo, dormir→durmiendo, decir→diciendo, pedir→pidiendo. Pronome antes ou colado: se está duchando / está duchándose.","Só contrai a+el=al e de+el=del. Com la não contrai. Cidades, a maioria dos países e nomes próprios com El (El Salvador) não contraem.","Depois de ser: mío, tuya, nuestra. Substituindo o nome: el mío, la tuya, las mías. Depois do nome: un amigo mío.","más/menos...que · tan + adjetivo/advérbio + como · tanto/a/os/as + substantivo + como · verbo + tanto como · bueno/bien→mejor, malo/mal→peor, mayor/menor para idade · com números: más de.","Compare a ordem das palavras com o modelo e repare nas contrações e artigos."],
+RAW:[
 [`Ayer yo ___ hasta las ocho.|trabajé|trabajo;trabajaba|trabajar
 Ellos ___ en un restaurante típico.|comieron|comimos;comían|comer
 Nosotros ___ en Barranquilla dos años.|vivimos|vivieron;vivemos|vivir
@@ -502,15 +503,271 @@ Ela se casou no ano passado.|Ella se casó el año pasado|casé;en
 Gastei mais de mil dólares.|Gasté más de mil dólares|que;tanto
 Nós voltamos do Peru ontem.|Volvimos de Perú ayer/Volvimos del Perú ayer|del;al
 Eles se despediram no aeroporto.|Ellos se despidieron en el aeropuerto|despedieron;al
-Já fizemos tudo.|Ya hemos hecho todo/Ya lo hemos hecho todo|hacido;todos`]];;
+Já fizemos tudo.|Ya hemos hecho todo/Ya lo hemos hecho todo|hacido;todos`]]},
+{id:"en6",nome:"Inglês · Helena cap. 6",emoji:"🎒",desc:"Unit 6, Unit Goodbye e Review 3 — present continuous, natureza, tempo e animais",
+NM:["Atividades","Natureza e tempo","Present continuous","Negativa (isn't)","Perguntas Is/Are","What's he doing?","Animais e adjetivos","Have / can / are","Do, Can, Are they?","Tradução PT→EN"],
+TIP:["Atividades da Unit 6: riding a bike, skateboarding, rock-climbing, fishing, sailing, drawing, reading a map, building a fort, having a picnic, hiking a nature trail. No inverno: skiing, sledding, kayaking, windsurfing.",
+"Lugares: forest, mountain, river, island, lake, country. Tempo: What's the weather like? It's sunny / rainy / windy / snowy / cloudy / hot / cold.",
+"Present continuous = am / is / are + verbo-ing. I'm reading · He's fishing · They're hiking. Atenção: ride→riding, hike→hiking (perde o e), swim→swimming, sled→sledding (dobra a consoante).",
+"Negativa: I'm not + ing · He/She/It isn't + ing · We/You/They aren't + ing. Nunca use don't com o present continuous.",
+"Pergunta: Is he/she/it ...? Are you/we/they ...? Respostas curtas: Yes, he is. / No, he isn't. Yes, they are. / No, they aren't. Nunca Yes, he's.",
+"What's he/she doing? He's fishing. What are they doing? They're hiking. What's the weather like? It's sunny. Convite: Let's go to the lake! Resposta: That's a great idea! / Yes, sure!",
+"Animais: monkey, snake, parrot, jerboa, leopard, penguin. Partes: fur, feathers, wings, spots, stripes, tail, legs. Adjetivos: kind, smart, funny, brave, fast.",
+"They have / They don't have · They can / They can't · They are / They aren't. Com have no plural não existe has.",
+"Perguntas: Do they have...? Yes, they do. / No, they don't. Can they...? Yes, they can. / No, they can't. Are they...? Yes, they are. / No, they aren't.",
+"Compare a ordem das palavras: sujeito + verbo be + verbo-ing. Repare nas preposições: on the lake, in the mountains, in the river, at home."],
+RAW:[[`She's ___ a bike.|riding|driving;running|andar de bicicleta
+He's ___ a fort.|building|doing;making|construir uma cabana
+They're ___ a picnic.|having|doing;taking|fazer um piquenique
+I'm ___ a nature trail.|hiking|walking;climbing|fazer trilha
+He's ___ on the lake.|sailing|swimming;surfing|velejar
+She's ___ a map.|reading|looking;seeing|ler um mapa
+He's ___ in the river.|fishing|fish;fishes|pescar
+She's ___ a picture.|drawing|painting;writing|desenhar`,
+`He's rock-___ in the mountains.|climbing|climb;climbs|escalar
+She's ___ in the park.|skateboarding|skateboard;skating|andar de skate
+We're ___ a nature trail today.|hiking|hike;hikes|fazer trilha
+They're ___ a fort with wood.|building|build;builds|construir
+I'm ___ a map of the forest.|reading|read;reads|ler
+She's ___ on the lake with her brother.|sailing|sail;sails|velejar
+He's ___ next to the river.|fishing|fish;fishes|pescar
+My sister is ___ a bike by the lake.|riding|ride;rides|andar de bicicleta`,
+`He likes ___ pictures of animals.|drawing|draw;draws|desenhar
+Let's go ___ in the mountains!|skiing|ski;skis|esquiar
+She's ___ in the snow. It's fun!|sledding|sleding;sled|descer de trenó
+He's ___ on the lake. It's windy.|windsurfing|windsurf;windsurfs|fazer windsurf
+She's ___ on the river.|kayaking|kayak;kayaks|andar de caiaque
+We're ___ a picnic in the country.|having|have;has|fazer um piquenique
+They're ___ a nature trail with Dad.|hiking|hike;hikes|fazer trilha
+I'm ___ a map. I'm lost!|reading|read;reads|ler o mapa`],
+[`There are a lot of trees. It's a ___.|forest|river;island|floresta
+There's water all around it. It's an ___.|island|lake;river|ilha
+It's very high and it has snow. It's a ___.|mountain|forest;lake|montanha
+The water is long and it moves. It's a ___.|river|lake;island|rio
+We're swimming in the ___.|lake|forest;mountain|lago
+There are farms and cows. It's the ___.|country|city;island|campo
+The sun is out. It's ___.|sunny|rainy;windy|ensolarado
+Take your umbrella! It's ___.|rainy|sunny;snowy|chuvoso`,
+`My hat is flying away! It's ___.|windy|sunny;rainy|ventando
+Everything is white. It's ___.|snowy|rainy;sunny|nevando
+I can't see the sun. It's ___.|cloudy|sunny;windy|nublado
+What's the ___ like today?|weather|day;time|tempo (clima)
+Let's go to the ___ and see the cows.|country|city;island|campo
+We're sailing on the ___.|lake|forest;mountain|lago
+She's skiing in the ___.|mountains|river;lake|montanhas
+The boat is going to the ___.|island|forest;country|ilha`,
+`It's ___ today. Let's go sledding!|snowy|sunny;hot|nevando
+It's ___ and hot. Let's go sailing.|sunny|snowy;cold|ensolarado
+We're walking in the ___ and I can see a lot of trees.|forest|lake;river|floresta
+The fish are in the ___.|river|mountain;forest|rio
+It's ___, so we're staying at home.|rainy|sunny;windy|chuvoso
+In the winter it's very ___.|cold|hot;sunny|frio
+In the summer it's very ___.|hot|cold;snowy|quente
+It's ___. It's a good day for windsurfing.|windy|cloudy;rainy|ventando`],
+[`She ___ a bike.|is riding/'s riding|is ride;are riding|verbo: ride
+They ___ a picnic.|are having/'re having|is having;are have|verbo: have
+I ___ a map.|am reading/'m reading|is reading;am read|verbo: read
+He ___ in the river.|is fishing/'s fishing|are fishing;is fish|verbo: fish
+We ___ a fort.|are building/'re building|is building;are build|verbo: build
+My sister ___ a picture.|is drawing/'s drawing|are drawing;is draw|verbo: draw
+You ___ very fast.|are running/'re running|are runing;is running|verbo: run
+The children ___ in the lake.|are swimming/'re swimming|are swiming;is swimming|verbo: swim`,
+`Tatiana ___ on the lake.|is sailing/'s sailing|are sailing;is sail|verbo: sail
+My brother ___ on the lake.|is windsurfing/'s windsurfing|are windsurfing;is windsurf|verbo: windsurf
+We ___ a nature trail.|are hiking/'re hiking|are hikeing;are hike|verbo: hike
+I ___ in the mountains.|am skiing/'m skiing|am sking;is skiing|verbo: ski
+They ___ in the snow.|are sledding/'re sledding|are sleding;are sled|verbo: sled
+He ___ a fort in the forest.|is making/'s making|is makeing;are making|verbo: make
+She ___ a nature trail with Mom.|is hiking/'s hiking|is hikeing;are hiking|verbo: hike
+The dog ___ in the river.|is swimming/'s swimming|is swiming;are swimming|verbo: swim`,
+`Look! The baby ___ .|is sleeping/'s sleeping|are sleeping;is sleep|verbo: sleep
+My parents ___ a picnic by the lake.|are having/'re having|is having;are have|verbo: have
+I ___ my bike to school.|am riding/'m riding|am rideing;is riding|verbo: ride
+Kate ___ in the mountains.|is climbing/'s climbing|are climbing;is climb|verbo: climb
+We ___ pictures of the forest.|are taking/'re taking|are takeing;are take|verbo: take
+The boys ___ a map.|are reading/'re reading|is reading;are read|verbo: read
+It ___ now.|is raining/'s raining|are raining;is rain|verbo: rain
+You and I ___ a fort.|are building/'re building|is building;am building|verbo: build`],
+[`He ___ a bike.|isn't riding|not riding;don't riding|negativa: not ride
+They ___ a picnic.|aren't having|isn't having;not having|negativa: not have
+She ___ in the river.|isn't fishing|aren't fishing;doesn't fishing|negativa: not fish
+We ___ a fort.|aren't building|isn't building;not building|negativa: not build
+Harry ___ a bike.|isn't riding|don't riding;not riding|negativa: not ride
+The girls ___ in the snow.|aren't sledding|isn't sledding;aren't sleding|negativa: not sled
+It ___ today.|isn't raining|aren't raining;not raining|negativa: not rain
+I ___ a map.|'m not reading/am not reading|isn't reading;amn't reading|negativa com I: not read`,
+`Katie ___ a nature trail.|isn't hiking|aren't hiking;isn't hikeing|negativa: not hike
+My brother and I ___ .|aren't drawing|isn't drawing;am not drawing|negativa com we: not draw
+The boy ___ on the lake.|isn't sailing|aren't sailing;don't sailing|negativa: not sail
+You ___ to me!|aren't listening|isn't listening;not listening|negativa: not listen
+I ___ a picnic today.|'m not having/am not having|isn't having;aren't having|negativa com I: not have
+They ___ in the mountains.|aren't skiing|isn't skiing;aren't sking|negativa: not ski
+She ___ a picture.|isn't drawing|aren't drawing;isn't draw|negativa: not draw
+We ___ in the lake.|aren't swimming|isn't swimming;aren't swiming|negativa: not swim`,
+`Harry ___ a bike, he's fishing.|isn't riding|aren't riding;not riding|negativa: not ride
+Katie ___ a picnic, she's drawing.|isn't having|aren't having;isn't have|negativa: not have
+The parrots ___ , they're walking.|aren't flying|isn't flying;aren't fliing|negativa: not fly
+I ___ a fort today.|'m not building/am not building|isn't building;aren't building|negativa com I: not build
+It ___ , it's sunny.|isn't snowing|aren't snowing;isn't snow|negativa: not snow
+My sister ___ on the river.|isn't kayaking|aren't kayaking;isn't kayak|negativa: not kayak
+We ___ a map, we're lost!|aren't reading|isn't reading;aren't read|negativa: not read
+He ___ in the snow.|isn't sledding|aren't sledding;isn't sleding|negativa: not sled`],
+[`___ he riding a bike?|Is|Does;Are|pergunta com he
+___ they having a picnic?|Are|Is;Do|pergunta com they
+___ she sailing on the lake?|Is|Are;Does|pergunta com she
+Is he fishing? Yes, ___ .|he is|he's;he does|resposta curta
+Is she drawing? No, ___ .|she isn't|she's not;she doesn't|resposta curta
+Are they hiking? Yes, ___ .|they are|they're;they do|resposta curta
+Are they skiing? No, ___ .|they aren't|they're not;they don't|resposta curta
+___ you reading a map?|Are|Is;Do|pergunta com you`,
+`___ Katie having a picnic?|Is|Are;Does|pergunta
+___ the children swimming?|Are|Is;Do|pergunta
+Is Harry building a fort? No, ___ .|he isn't|he's not;he not is|resposta curta
+Are you sledding? Yes, ___ .|I am|I'm;I do|resposta curta com I
+Is it raining? No, ___ .|it isn't|its not;it not|resposta curta com it
+___ we going to the lake?|Are|Is;Am|pergunta com we
+Is she rock-climbing? Yes, ___ .|she is|she's;she does|resposta curta
+Are the boys fishing? No, ___ .|they aren't|he isn't;they not|resposta curta`,
+`___ your brother windsurfing?|Is|Are;Does|pergunta
+___ your parents having a picnic?|Are|Is;Do|pergunta
+Is the girl kayaking? Yes, ___ .|she is|she's;she do|resposta curta
+Are we hiking today? No, ___ .|we aren't|we're not;we not|resposta curta
+Is Thomas reading a map? No, ___ .|he isn't|he not;he's not|resposta curta
+___ it snowing in the mountains?|Is|Are;Does|pergunta com it
+Are they sailing? Yes, ___ .|they are|they're;they do|resposta curta
+Is Mom drawing? Yes, ___ .|she is|she's;she do|resposta curta`],
+[`___ is she doing? She's sailing.|What|How;Where|pergunta aberta
+What's he ___ ? He's fishing.|doing|do;does|pergunta aberta
+What's the weather ___ today?|like|likes;is|pergunta sobre o tempo
+What's the weather like? ___ sunny.|It's|Its;Is|resposta sobre o tempo
+___ go to the lake!|Let's|Lets;Let|convite
+Let's go skiing! That's a ___ idea!|great|greate;grate|resposta positiva
+___ are they doing? They're hiking.|What|Who;Where|pergunta aberta
+What are you doing? ___ reading a map.|I'm|Im;I|resposta com I`,
+`What's she doing? She's ___ a picnic.|having|have;has|resposta
+___ the weather like in the winter?|What's|What;How|pergunta
+It's windy. Let's go ___ !|windsurfing|windsurf;to windsurf|convite
+Let's go to the country. Yes, ___ !|sure|sures;sure's|resposta positiva
+What's he doing? ___ rock-climbing.|He's|His;He|resposta
+What are they doing? ___ building a fort.|They're|Their;They|resposta
+It's snowy. ___ go sledding!|Let's|Lets;We let|convite
+What's the weather like? It's ___ and cold.|snowy|snow;snows|resposta`,
+`___ you doing? I'm drawing.|What are|What is;What do|pergunta com you
+What's your sister ___ ? She's riding a bike.|doing|do;does|pergunta
+It's sunny today. Let's go ___ on the lake.|sailing|sail;to sail|convite
+What's the weather like in Rio? ___ hot and sunny.|It's|Its;Is|resposta
+Let's go fishing! ___ a great idea!|That's|Thats;That|resposta positiva
+What are your friends doing? ___ playing in the park.|They're|Theyre;Their|resposta
+___ the weather like today?|What's|How's;What|pergunta
+What's Mom doing? ___ reading a map.|She's|Shes;Her|resposta`],
+[`A parrot has colorful ___ .|feathers|fur;spots|penas
+A cat has soft ___ .|fur|feathers;wings|pelo
+Birds have two ___ .|wings|tails;furs|asas
+A leopard has ___ .|spots|stripes;feathers|pintas
+A tiger has ___ .|stripes|spots;wings|listras
+A monkey has a long ___ .|tail|wing;spot|rabo / cauda
+A ___ can climb trees and eat bananas.|monkey|snake;parrot|macaco
+A ___ doesn't have legs.|snake|monkey;leopard|cobra`,
+`She helps everyone. She's very ___ .|kind|fast;funny|gentil
+He knows a lot. He's very ___ .|smart|slow;kind|inteligente
+He makes me laugh. He's ___ .|funny|sad;smart|engraçado
+She isn't afraid. She's ___ .|brave|scary;funny|corajosa
+A leopard can run very ___ .|fast|slow;high|rápido
+Jerboas can jump very ___ .|high|fast;low|alto
+Parrots can ___ , but penguins can't.|fly|flying;flies|voar
+Penguins have wings, but they ___ fly.|can't|don't can;aren't|não conseguem`,
+`Snakes don't have ___ , they move on the ground.|legs|wings;feathers|pernas
+A jerboa has big ears and a long ___ .|tail|fur;wing|rabo / cauda
+My favorite story ___ is the king.|character|person;animal|personagem
+A ___ is a story character with a crown.|king|inventor;storyteller|rei
+Leopards can ___ trees.|climb|climbing;climbs|escalar / subir
+Monkeys ___ fur and long tails.|have|has;are|têm
+Parrots ___ feathers and they can talk!|have|has;having|têm
+The queen is brave and ___ .|kind|kindly;kinds|gentil`],
+[`Parrots ___ feathers.|have|has;are|afirmativa
+Parrots ___ have fur.|don't|doesn't;aren't|negativa com have
+Monkeys ___ climb trees.|can|cans;are|afirmativa com can
+Penguins ___ fly.|can't|don't;aren't|negativa com can
+Leopards ___ very fast.|are|have;is|afirmativa com be
+Snakes ___ slow, they're fast!|aren't|don't;isn't|negativa com be
+Jerboas ___ big ears.|have|has;are|afirmativa
+Fish ___ have legs.|don't|doesn't;aren't|negativa`,
+`Leopards ___ spots and a long tail.|have|has;are|afirmativa
+Elephants ___ fly.|can't|don't;aren't|negativa com can
+Snakes ___ legs.|don't have|doesn't have;haven't|negativa
+Parrots ___ colorful.|are|have;is|afirmativa com be
+Jerboas ___ jump very high.|can|cans;are|afirmativa
+Monkeys ___ feathers, they have fur.|don't have|aren't have;doesn't have|negativa
+Penguins ___ wings, but they can't fly.|have|has;can|afirmativa
+Tigers ___ stripes.|have|has;are|afirmativa`,
+`They're parrots. They ___ talk!|can|cans;are|afirmativa
+They're snakes. They ___ have fur.|don't|doesn't;aren't|negativa
+They're leopards. They ___ run very fast.|can|can to;are|afirmativa
+They're monkeys. They ___ very funny.|are|have;is|afirmativa
+They're penguins. They ___ swim, but they can't fly.|can|cans;are|afirmativa
+They're jerboas. They ___ big ears and long tails.|have|has;are|afirmativa
+They're fish. They ___ walk.|can't|don't;aren't|negativa
+They're birds. They ___ feathers, not fur.|have|has;having|afirmativa`],
+[`___ they have fur?|Do|Does;Are|pergunta com have
+___ they fly?|Can|Do;Are|pergunta com can
+___ they fast?|Are|Do;Have|pergunta com be
+Do they have feathers? Yes, ___ .|they do|they have;they are|resposta curta
+Do the parrots have fur? No, ___ .|they don't|they doesn't;they aren't|resposta curta
+Can they swim? Yes, ___ .|they can|they do;they are|resposta curta
+Can they fly? No, ___ .|they can't|they don't;they aren't|resposta curta
+Are they monkeys? Yes, ___ .|they are|they do;they're|resposta curta`,
+`___ they have stripes? No, they don't.|Do|Are;Can|pergunta
+___ they climb trees? Yes, they can.|Can|Do;Are|pergunta
+___ they brave? Yes, they are.|Are|Do;Have|pergunta
+Does the leopard have spots? Yes, ___ .|it does|it do;it is|resposta curta com it
+Can the jerboa jump? Yes, ___ .|it can|it does;it is|resposta curta com it
+Are the snakes fast? No, ___ .|they aren't|they don't;they can't|resposta curta
+Do the monkeys have tails? Yes, ___ .|they do|they have;they are|resposta curta
+Can penguins fly? No, ___ .|they can't|they don't;they aren't|resposta curta`,
+`___ the boy having a picnic? Yes, he is.|Is|Does;Do|pergunta
+___ he hiking a nature trail? No, he isn't.|Is|Does;Are|pergunta
+___ they have feathers? Yes, they do.|Do|Are;Can|pergunta
+Are they parrots? No, ___ .|they aren't|they don't;they not|resposta curta
+Can they run fast? Yes, ___ .|they can|they do;they are|resposta curta
+Do they have wings? No, ___ .|they don't|they aren't;they can't|resposta curta
+___ she sailing on the lake? Yes, she is.|Is|Does;Are|pergunta
+Do you like animals? Yes, ___ .|I do|I am;I like|resposta curta com I`],
+[`Ela está andando de bicicleta.|She's riding a bike/She is riding a bike|rides;bicycle
+Eles estão fazendo um piquenique.|They're having a picnic/They are having a picnic|have;do
+Ele não está pescando.|He isn't fishing/He is not fishing|don't;fish
+Está ventando hoje.|It's windy today/It is windy today|wind;are
+O que ela está fazendo?|What's she doing?/What is she doing?|does;do
+Vamos para o lago!|Let's go to the lake!|lets;we
+Eu estou lendo um mapa.|I'm reading a map/I am reading a map|read;is
+Eles têm penas.|They have feathers|has;are`,
+`Ele está escalando nas montanhas.|He's rock-climbing in the mountains/He is rock-climbing in the mountains|climb;on
+Nós não estamos fazendo trilha hoje.|We aren't hiking today/We are not hiking today|isn't;hike
+Ela está velejando no lago.|She's sailing on the lake/She is sailing on the lake|in;sails
+Eles conseguem voar?|Can they fly?|do;flying
+Não, eles não conseguem.|No, they can't|don't;aren't
+Os macacos têm rabos longos.|Monkeys have long tails|has;tail
+Está nevando nas montanhas.|It's snowing in the mountains/It is snowing in the mountains|snow;on
+Qual é o tempo hoje?|What's the weather like today?/What is the weather like today?|how;weathers`,
+`Meu irmão está fazendo windsurf no lago.|My brother is windsurfing on the lake/My brother's windsurfing on the lake|in;windsurf
+As cobras não têm pernas.|Snakes don't have legs|doesn't;leg
+Os leopardos conseguem correr muito rápido.|Leopards can run very fast|runs;to
+Vocês estão construindo uma cabana?|Are you building a fort?|do;builds
+Sim, nós estamos.|Yes, we are|we're;do
+Eu gosto de descer de trenó na neve.|I like sledding in the snow|sled;on
+Está ensolarado. Vamos pescar!|It's sunny. Let's go fishing!|sun;fish
+Ela não está desenhando, ela está lendo um mapa.|She isn't drawing, she's reading a map|don't;reads`]]}
+];
 /* ===================== FIM DO CONTEÚDO ================================ */
 
 const LVMETA=[{n:"Básico",d:"mais múltipla escolha",h:5,ty:.35},{n:"Frases novas",d:"frases novas",h:5,ty:.5},{n:"Mais escrita",d:"mais respostas digitadas",h:5,ty:.65},{n:"Difícil",d:"4 corações",h:4,ty:.8},{n:"Lendário",d:"tudo digitado, 3 corações",h:3,ty:1}];
 const lvm=i=>LVMETA[Math.min(i,LVMETA.length-1)];
+let CUR=CURSOS[0],NM=[],TIP=[],RAW=[],C=[],TRAD={},TOTLV=0;
 const MAX=p=>RAW[p].length;
-const TOTLV=RAW.reduce((a,l)=>a+l.length,0);
-const C=[];RAW.forEach((lvs,p)=>lvs.forEach((t,lv)=>t.trim().split("\n").forEach((l,k)=>{const f=l.split("|");if(!f[1])return;C.push({id:p+"-"+lv+"-"+k,p,lv,s:f[0].trim(),a:f[1].split("/").map(x=>x.trim()),d:f[2]?f[2].split(";").map(x=>x.trim()):[],h:(f[3]||"").trim()})})));
-const TRAD=C.reduce((m,c)=>(m[c.p]=m[c.p]||!c.s.includes("___"),m),{});
+function setCurso(cid){CUR=CURSOS.find(x=>x.id===cid)||CURSOS[0];NM=CUR.NM;TIP=CUR.TIP;RAW=CUR.RAW;TOTLV=RAW.reduce((a,l)=>a+l.length,0);C=[];
+RAW.forEach((lvs,p)=>lvs.forEach((t,lv)=>t.trim().split("\n").forEach((l,k)=>{const f=l.split("|");if(!f[1])return;C.push({id:CUR.id+"-"+p+"-"+lv+"-"+k,p,lv,s:f[0].trim(),a:f[1].split("/").map(x=>x.trim()),d:f[2]?f[2].split(";").map(x=>x.trim()):[],h:(f[3]||"").trim()})})));
+TRAD={};C.forEach(c=>{if(!c.s.includes("___"))TRAD[c.p]=true})}
+function totLv(c){return c.RAW.reduce((a,l)=>a+l.length,0)}
+function coroasDo(cid){const p=st.cursos&&st.cursos[cid];return p&&p.cr?Object.values(p.cr).reduce((a,b)=>a+b,0):0}
 const n=s=>s.toLowerCase().replace(/[¿?¡!.,;:]/g," ").replace(/\s+/g," ").trim();
 const na=s=>n(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"");
 const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -527,15 +784,19 @@ set(k,v){try{BOX.setItem(k,JSON.stringify(v));return OK}catch(e){return false}},
 del(k){try{BOX.removeItem(k)}catch(e){}}};
 const WARN='<div class="card" style="border-color:var(--warn);background:var(--warnbg);color:var(--warntx);margin-bottom:1rem;padding:1rem"><div style="font-weight:800;margin-bottom:4px">⚠️ Modo sem memória</div><div style="font-size:14px;line-height:1.5">Este navegador não está guardando dados para este arquivo. O progresso vale só enquanto o app estiver aberto. Abra o arquivo pelo Safari (Arquivos → tocar no arquivo) ou exporte o progresso antes de fechar.</div></div>';
 const users=()=>LS.get("fe:users",[]);
-const fresh=()=>({cr:{},err:{},att:{},xp:0,un:0});
+const fresh=()=>({xp:0,cursos:{}});
+function P(){if(!st.cursos)st.cursos={};const k=CUR.id;if(!st.cursos[k])st.cursos[k]={cr:{},err:{},att:{},un:0};return st.cursos[k]}
 async function hsh(pin,salt){const s=salt+":"+pin;
 try{if(window.crypto&&crypto.subtle){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}}catch(e){}
 let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return "f"+h.toString(16)}
 let me=null,st=fresh(),L=null,scr="auth",tmp={};
 const G=document.getElementById("g");
-const E=id=>st.err[id]||0;const CR=p=>st.cr[p]||0;
+const E=id=>P().err[id]||0;const CR=p=>P().cr[p]||0;
 function save(){if(!me)return;const r=LS.set("fe:prog:"+me.id,st);if(!r&&OK)toast("Não consegui salvar o progresso neste navegador")}
-function load(id){const p=LS.get("fe:prog:"+id,null);st=p?Object.assign(fresh(),p):fresh();if(!st.cr||Array.isArray(st.cr)){const o=st.cr||[];st.cr={};o.forEach((v,i)=>{if(v)st.cr[i]=v})}}
+function load(id){const p=LS.get("fe:prog:"+id,null);st=p?Object.assign(fresh(),p):fresh();migra()}
+function migra(){if(!st.cursos)st.cursos={};if(st.cr||st.err||st.att||st.un!==undefined){const cr={};const o=st.cr||{};
+if(Array.isArray(o))o.forEach((v,i)=>{if(v)cr[i]=v});else Object.keys(o).forEach(k=>{if(o[k])cr[k]=o[k]});
+st.cursos.es={cr,err:st.err||{},att:st.att||{},un:st.un||0};delete st.cr;delete st.err;delete st.att;delete st.un}}
 function toast(m){const t=document.createElement("div");t.textContent=m;t.style.cssText="position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--tx);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:800;font-size:14px;z-index:9;max-width:90%;text-align:center";document.body.appendChild(t);setTimeout(()=>t.remove(),2600)}
 
 /* ---------- telas de conta ---------- */
@@ -547,7 +808,7 @@ h+=`<button id="new" class="pri" style="width:100%;margin-top:${us.length?"1rem"
 G.innerHTML=h;
 G.querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>login(b.dataset.u));
 document.getElementById("new").onclick=signup}
-function crownsOf(id){const p=LS.get("fe:prog:"+id,null);if(!p||!p.cr)return 0;return Object.values(p.cr).reduce((a,b)=>a+b,0)}
+function crownsOf(id){const p=LS.get("fe:prog:"+id,null);if(!p)return 0;let n=0;if(p.cr)n+=Object.values(p.cr).reduce((a,b)=>a+b,0);if(p.cursos)Object.values(p.cursos).forEach(c=>{if(c&&c.cr)n+=Object.values(c.cr).reduce((a,b)=>a+b,0)});return n}
 function login(id){scr="auth";const u=users().find(x=>x.id===id);if(!u)return auth();
 G.innerHTML=`<div style="padding:2rem 0 1rem;text-align:center"><div style="font-size:52px">${u.emoji}</div><h2>Olá, ${esc(u.name)}</h2><p class="sm" style="margin:0">Digite seu PIN de 4 dígitos</p></div>
 <input id="pin" type="password" inputmode="numeric" maxlength="8" placeholder="••••" style="text-align:center;letter-spacing:8px;font-size:24px">
@@ -555,7 +816,7 @@ G.innerHTML=`<div style="padding:2rem 0 1rem;text-align:center"><div style="font
 <div style="display:flex;gap:8px"><button id="bk" style="flex:1">Voltar</button><button id="ok" class="pri" style="flex:2">Entrar</button></div>
 <div style="text-align:center;margin-top:2rem"><button id="dl" style="font-size:13px;color:var(--tx2)">Esqueci o PIN</button></div>`;
 const pin=document.getElementById("pin"),e=document.getElementById("e");pin.focus({preventScroll:true});
-const go=async()=>{const h=await hsh(pin.value,u.salt);if(h===u.hash){me=u;LS.set("fe:session",u.id);load(u.id);home()}else{e.textContent="PIN incorreto";pin.value="";pin.focus()}};
+const go=async()=>{const h=await hsh(pin.value,u.salt);if(h===u.hash){me=u;LS.set("fe:session",u.id);load(u.id);cursos()}else{e.textContent="PIN incorreto";pin.value="";pin.focus()}};
 document.getElementById("ok").onclick=go;pin.onkeydown=ev=>{if(ev.key==="Enter")go()};
 document.getElementById("bk").onclick=auth;
 document.getElementById("dl").onclick=function(){if(this.dataset.c){LS.set("fe:users",users().filter(x=>x.id!==u.id));LS.del("fe:prog:"+u.id);auth();toast("Conta apagada")}else{this.dataset.c="1";this.textContent="Sem PIN não dá para recuperar. Tocar de novo apaga a conta e o progresso.";this.style.color="var(--bad)"}}}
@@ -575,9 +836,9 @@ if(users().some(u=>u.name.toLowerCase()===nm.toLowerCase()))return e.textContent
 const salt=Math.random().toString(36).slice(2),u={id:"u"+Date.now().toString(36),name:nm,emoji:tmp.emo,salt,hash:await hsh(pin,salt)};
 LS.set("fe:users",users().concat([u]));me=u;LS.set("fe:session",u.id);
 const old=LS.get("flashcards-espanhol-v2",null);
-if(old&&!LS.get("fe:legacy",false)){LS.set("fe:legacy",true);const cr={};(old.cr||[]).forEach((v,i)=>{if(v)cr[i]=v});st=Object.assign(fresh(),{err:old.err||{},att:old.att||{},xp:old.xp||0,un:old.un||0,cr});save();toast("Progresso antigo deste aparelho foi importado")}
+if(old&&!LS.get("fe:legacy",false)){LS.set("fe:legacy",true);const cr={};(old.cr||[]).forEach((v,i)=>{if(v)cr[i]=v});st=Object.assign(fresh(),{xp:old.xp||0,cursos:{es:{cr,err:old.err||{},att:old.att||{},un:old.un||0}}});save();toast("Progresso antigo deste aparelho foi importado")}
 else{st=fresh();save()}
-home()}};
+cursos()}};
 draw()}
 function menu(){scr="menu";window.scrollTo(0,0);
 G.innerHTML=`<div style="display:flex;align-items:center;gap:12px;margin-bottom:1.25rem"><button id="bk" aria-label="Voltar" style="border:none;padding:4px 8px;font-size:22px;color:var(--tx3)">←</button><div><div class="sm">Conta</div><h2 style="margin:0">${me.emoji} ${esc(me.name)}</h2></div></div>
@@ -586,33 +847,44 @@ G.innerHTML=`<div style="display:flex;align-items:center;gap:12px;margin-bottom:
 <div class="card row"><div style="flex:1"><div style="font-weight:800">Importar progresso</div><div class="sm">Cole aqui o código exportado</div></div><button id="im">Importar</button></div>
 <div id="box"></div>
 <div class="card row" style="border-color:var(--badbg)"><div style="flex:1"><div style="font-weight:800">Zerar progresso</div><div class="sm">Apaga coroas, XP e erros desta conta</div></div><button id="rs" style="color:var(--bad)">Zerar</button></div>
-<p class="sm" style="text-align:center;margin-top:2rem;line-height:1.5">${C.length} cards · ${NM.length} partes · ${TOTLV} níveis</p>`;
-document.getElementById("bk").onclick=home;
+<p class="sm" style="text-align:center;margin-top:2rem;line-height:1.5">${CURSOS.length} matérias · ${CURSOS.reduce((a,c)=>a+totLv(c),0)} níveis no total</p>`;
+document.getElementById("bk").onclick=cursos;
 document.getElementById("out").onclick=()=>{LS.del("fe:session");me=null;auth()};
 const box=document.getElementById("box");
 document.getElementById("ex").onclick=()=>{const code=btoa(unescape(encodeURIComponent(JSON.stringify(st))));
 box.innerHTML=`<div class="card" style="margin-bottom:10px"><div style="font-weight:800;margin-bottom:6px">Seu código</div><textarea id="tt" rows="5" readonly>${esc(code)}</textarea><button id="cp" style="margin-top:8px">Copiar</button></div>`;
 document.getElementById("tt").select();document.getElementById("cp").onclick=()=>{const t=document.getElementById("tt");t.select();try{document.execCommand("copy")}catch(e){}if(navigator.clipboard)navigator.clipboard.writeText(t.value).catch(()=>{});toast("Código copiado")}};
 document.getElementById("im").onclick=()=>{box.innerHTML=`<div class="card" style="margin-bottom:10px"><div style="font-weight:800;margin-bottom:6px">Cole o código</div><textarea id="tt" rows="5" placeholder="Código exportado no outro aparelho"></textarea><button id="cf" class="pri" style="margin-top:8px">Importar</button></div>`;
-document.getElementById("cf").onclick=()=>{try{const d=JSON.parse(decodeURIComponent(escape(atob(document.getElementById("tt").value.trim()))));if(!d||typeof d!=="object")throw 0;st=Object.assign(fresh(),d);save();toast("Progresso importado");home()}catch(e){toast("Código inválido")}}};
-document.getElementById("rs").onclick=function(){if(this.dataset.c){st=fresh();save();home();toast("Progresso zerado")}else{this.dataset.c="1";this.textContent="Confirmar"}}}
+document.getElementById("cf").onclick=()=>{try{const d=JSON.parse(decodeURIComponent(escape(atob(document.getElementById("tt").value.trim()))));if(!d||typeof d!=="object")throw 0;st=Object.assign(fresh(),d);migra();save();toast("Progresso importado");cursos()}catch(e){toast("Código inválido")}}};
+document.getElementById("rs").onclick=function(){if(this.dataset.c){st=fresh();save();cursos();toast("Progresso zerado")}else{this.dataset.c="1";this.textContent="Confirmar"}}}
 
 /* ---------- trilha ---------- */
 const crowns=k=>Array.from({length:Math.min(k||0,5)},()=>"👑").join("")||"";
+function cursos(){scr="cursos";L=null;window.scrollTo(0,0);
+let h=`${OK?"":WARN}<div style="display:flex;gap:14px;align-items:center;margin-bottom:1.25rem;font-size:17px;font-weight:800"><span style="color:var(--xp)">⚡ ${st.xp}</span><span style="color:var(--warn)">👑 ${CURSOS.reduce((a,c)=>a+coroasDo(c.id),0)}</span><button id="me" style="margin-left:auto;padding:6px 12px;font-size:15px">${me.emoji} ${esc(me.name.split(" ")[0])}</button></div>
+<h2 style="margin:0 0 2px">Escolha a matéria</h2><p class="sm" style="margin:0 0 1.25rem">Cada matéria guarda o progresso dela separado</p>`;
+CURSOS.forEach(c=>{const k=coroasDo(c.id),t=totLv(c),pct=t?Math.round(k/t*100):0;
+h+=`<div class="card" style="margin-bottom:12px;cursor:pointer" data-c="${esc(c.id)}"><div style="display:flex;align-items:center;gap:12px"><div style="font-size:30px">${c.emoji}</div><div style="flex:1;min-width:0"><div style="font-weight:800;font-size:17px">${esc(c.nome)}</div><div class="sm">${esc(c.desc)}</div></div><div style="color:var(--tx3);font-size:20px">›</div></div>
+<div style="display:flex;align-items:center;gap:10px;margin-top:12px"><div class="bar"><div class="fill" style="width:${pct}%"></div></div><span style="font-size:13px;font-weight:800;color:var(--warn);white-space:nowrap">👑 ${k}/${t}</span></div>
+<div class="sm" style="margin-top:4px">${c.NM.length} partes · ${c.RAW.reduce((a,l)=>a+l.reduce((x,t2)=>x+t2.trim().split("\n").length,0),0)} cards</div></div>`});
+G.innerHTML=h;
+G.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{setCurso(b.dataset.c);home()});
+document.getElementById("me").onclick=menu}
 function home(){scr="home";L=null;window.scrollTo(0,0);
 const tot=NM.reduce((a,_,p)=>a+CR(p),0);
 const tErr=C.filter(c=>E(c.id)>0).length;
-const weak=NM.map((m,p)=>{const cs=C.filter(c=>c.p===p);const e=cs.reduce((s,c)=>s+E(c.id),0),a=cs.reduce((s,c)=>s+(st.att[c.id]||0),0);return{m,e,r:a?Math.min(1,e/a):0}}).filter(x=>x.e>0).sort((x,y)=>y.r-x.r).slice(0,4);
+const weak=NM.map((m,p)=>{const cs=C.filter(c=>c.p===p);const e=cs.reduce((s,c)=>s+E(c.id),0),a=cs.reduce((s,c)=>s+(P().att[c.id]||0),0);return{m,e,r:a?Math.min(1,e/a):0}}).filter(x=>x.e>0).sort((x,y)=>y.r-x.r).slice(0,4);
 let h=`${OK?"":WARN}<div style="display:flex;gap:14px;align-items:center;margin-bottom:1.25rem;font-size:17px;font-weight:800"><span style="color:var(--xp)">⚡ ${st.xp}</span><span style="color:var(--warn)">👑 ${tot}/${TOTLV}</span><button id="me" style="margin-left:auto;padding:6px 12px;font-size:15px">${me.emoji} ${esc(me.name.split(" ")[0])}</button></div>
+<div style="display:flex;align-items:center;gap:10px;margin-bottom:1rem"><button id="volta" aria-label="Trocar de matéria" style="border:none;padding:4px 8px;font-size:22px;color:var(--tx3)">←</button><div><div class="sm">Matéria</div><div style="font-weight:800;font-size:17px">${CUR.emoji} ${esc(CUR.nome)}</div></div></div>
 <div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px 6px;margin-bottom:0.5rem">`;
-NM.forEach((m,p)=>{const lk=p>st.un,k=CR(p),mx=MAX(p);const sty=lk?"background:var(--soft);color:var(--tx3)":k>=mx?"background:var(--gold);color:#6b4d00;border-color:#d9a900":k>0?"background:var(--ok);color:#fff;border-color:#478a00":"background:var(--acc);color:#fff;border-color:#1280b4";
+NM.forEach((m,p)=>{const lk=p>P().un,k=CR(p),mx=MAX(p);const sty=lk?"background:var(--soft);color:var(--tx3)":k>=mx?"background:var(--gold);color:#6b4d00;border-color:#d9a900":k>0?"background:var(--ok);color:#fff;border-color:#478a00":"background:var(--acc);color:#fff;border-color:#1280b4";
 h+=`<div style="display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center"><button class="nd" data-p="${p}" style="${sty}" aria-label="Parte ${p+1}: ${m}">${lk?"🔒":p+1}</button><div style="font-size:12px;color:var(--tx2);line-height:1.25;font-weight:600">${m}</div>${!lk?`<div style="font-size:12px;color:var(--warn);font-weight:800">👑 ${k}/${mx}</div>`:""}</div>`});
 h+=`</div><p id="msg" class="sm" style="text-align:center;min-height:20px;margin:0 0 1rem"></p><div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><div><div style="font-weight:800;font-size:17px">🎯 Treinar meus erros</div><div class="sm">${tErr?tErr+" cards com erro, os mais errados vêm primeiro":"Os cards que você errar nas lições aparecem aqui"}</div></div>${tErr?'<button id="tr" class="pri">Treinar</button>':""}</div>`;
 if(weak.length)h+=`<div style="margin-top:1rem">`+weak.map(w=>`<div style="display:flex;align-items:center;gap:10px;font-size:14px;margin:8px 0"><span style="width:140px;font-weight:600">${w.m}</span><div class="bar"><div class="fill" style="width:${Math.round(w.r*100)}%;background:var(--bad)"></div></div><span style="width:44px;text-align:right;color:var(--bad);font-weight:800">${Math.round(w.r*100)}%</span></div>`).join("")+`<div class="sm">Taxa de erro por parte</div></div>`;
 G.innerHTML=h+`</div>`;
-G.querySelectorAll(".nd").forEach(b=>b.onclick=()=>{const p=+b.dataset.p;if(p<=st.un)part(p);else document.getElementById("msg").textContent=`Ganhe a primeira coroa da parte ${st.un+1} para desbloquear`});
+G.querySelectorAll(".nd").forEach(b=>b.onclick=()=>{const p=+b.dataset.p;if(p<=P().un)part(p);else document.getElementById("msg").textContent=`Ganhe a primeira coroa da parte ${P().un+1} para desbloquear`});
 const tr=document.getElementById("tr");if(tr)tr.onclick=()=>start("t");
-document.getElementById("me").onclick=menu}
+document.getElementById("me").onclick=menu;document.getElementById("volta").onclick=cursos}
 function part(p){scr="part";window.scrollTo(0,0);const k=CR(p),mx=MAX(p);
 let h=`<div style="display:flex;align-items:center;gap:12px;margin-bottom:1rem"><button id="bk" aria-label="Voltar" style="border:none;padding:4px 8px;font-size:22px;color:var(--tx3)">←</button><div><div class="sm">Parte ${p+1}</div><h2 style="margin:0">${NM[p]}</h2></div></div>
 <div style="font-size:26px;letter-spacing:2px">${crowns(k)||'<span class="sm" style="font-size:14px">Nenhuma coroa ainda</span>'}</div><p class="sm" style="margin:6px 0 1.25rem;font-size:14px">${k>=mx?"Parte dominada. Refaça qualquer nível para treinar.":`${k} de ${mx} coroas. Cada coroa libera um nível com frases novas.`}</p>`;
@@ -625,7 +897,7 @@ G.innerHTML=h;document.getElementById("bk").onclick=home;G.querySelectorAll("[da
 function start(p,lv){const pool=p==="t"?C.filter(c=>E(c.id)>0):C.filter(c=>c.p===p&&c.lv===lv);if(!pool.length)return toast("Esse nível ainda não tem frases");
 const cards=pool.map(c=>({c,w:E(c.id)*3+Math.random()*2})).sort((x,y)=>y.w-x.w).slice(0,p==="t"?10:8).map(x=>x.c);
 L={p,lv,q:sh(cards),tot:cards.length,done:0,h:p==="t"?5:lvm(lv).h,combo:0,wrong:0,xp:0,miss:new Set()};window.scrollTo(0,0);card()}
-function card(){if(!L.q.length)return fin();const c=L.q[0];const seen=(st.att[c.id]||0)>0;const ty=lvm(c.lv).ty;
+function card(){if(!L.q.length)return fin();const c=L.q[0];const seen=(P().att[c.id]||0)>0;const ty=lvm(c.lv).ty;
 const trad=TRAD[c.p];
 if(!c.d.length&&!trad)L.m="ty";else if(trad)L.m=c.lv>=3?"ty":"tl";else if(c.d.length<2)L.m=Math.random()<.5?"ty":"ch";else L.m=Math.random()<(seen?Math.min(1,ty+.3):ty)?"ty":"ch";
 L.sel=null;L.tl=[];L.typed="";L.ans=false;L.bank=L.m==="tl"?sh(words(c.a[0]).concat(c.d)):null;L.opts=L.m==="ch"?sh([c.a[0],...c.d]):null;draw()}
@@ -658,15 +930,15 @@ if(L.m==="ch"){if(L.sel===null)return err("Escolha uma opção");v=L.opts[L.sel]
 else if(L.m==="ty"){v=G.querySelector("#in").value;if(!v.trim())return err("Digite uma resposta");L.typed=v}
 else{if(!L.tl.length)return err("Monte a frase primeiro");v=L.tl.map(i=>L.bank[i]).join(" ")}
 const r=c.a.some(a=>n(a)===n(v))?"ok":(L.m==="ty"&&c.a.some(a=>na(a)===na(v)))?"warn":"bad";
-st.att[c.id]=(st.att[c.id]||0)+1;L.res=r;L.ans=true;
-if(r!=="bad"){L.done++;L.combo++;const gn=10+(L.combo>=3?5:0)+c.lv*2;L.xp+=gn;st.xp+=gn;if(L.p==="t")st.err[c.id]=Math.max(0,E(c.id)-1);L.msg=r==="ok"?PR[Math.floor(Math.random()*PR.length)]+` +${gn} XP`:"Quase! Confira o acento"}
-else{st.err[c.id]=E(c.id)+1;L.h--;L.combo=0;L.wrong++;L.miss.add(c.id);L.msg="Não foi dessa vez"}
+P().att[c.id]=(P().att[c.id]||0)+1;L.res=r;L.ans=true;
+if(r!=="bad"){L.done++;L.combo++;const gn=10+(L.combo>=3?5:0)+c.lv*2;L.xp+=gn;st.xp+=gn;if(L.p==="t")P().err[c.id]=Math.max(0,E(c.id)-1);L.msg=r==="ok"?PR[Math.floor(Math.random()*PR.length)]+` +${gn} XP`:"Quase! Confira o acento"}
+else{P().err[c.id]=E(c.id)+1;L.h--;L.combo=0;L.wrong++;L.miss.add(c.id);L.msg="Não foi dessa vez"}
 save();draw()}
 function go(){const c=L.q.shift();if(L.res==="bad")L.q.push(c);if(L.h<=0)return fail();card()}
 function fail(){scr="end";const p=L.p,lv=L.lv;G.innerHTML=`<div style="text-align:center;padding:2rem 0"><div style="font-size:48px">💔</div><h2>Acabaram os corações</h2><p class="sm" style="margin:0 0 1.25rem;font-size:15px">Os cards que você errou já foram para o treino de erros.</p><div style="display:flex;gap:8px;justify-content:center"><button id="hm">${p==="t"?"Início":"Voltar"}</button><button id="rt" class="pri">Tentar de novo</button></div></div>`;
 document.getElementById("hm").onclick=()=>p==="t"?home():part(p);document.getElementById("rt").onclick=()=>start(p,lv)}
 function fin(){scr="end";window.scrollTo(0,0);const p=L.p,lv=L.lv;let unl=false,crown=false;
-if(p!=="t"){if(lv===CR(p)&&CR(p)<MAX(p)){st.cr[p]=CR(p)+1;crown=true}if(p===st.un&&st.un<NM.length-1&&CR(p)>=1){st.un++;unl=true}}save();
+if(p!=="t"){if(lv===CR(p)&&CR(p)<MAX(p)){P().cr[p]=CR(p)+1;crown=true}if(p===P().un&&P().un<NM.length-1&&CR(p)>=1){P().un++;unl=true}}save();
 const k=p==="t"?0:CR(p),mx=p==="t"?0:MAX(p);const acc=Math.round(L.tot/(L.tot+L.wrong)*100);const miss=[...L.miss].map(id=>C.find(c=>c.id===id));
 let top=`<div style="font-size:48px">🏆</div><h2>${p==="t"?"Revisão completa":"Lição completa"}</h2>`;
 if(crown)top=`<div style="font-size:26px;letter-spacing:2px">${crowns(k)}</div><h2>${k>=mx?"Parte dominada!":`Coroa ${k} de ${mx} conquistada`}</h2><p class="sm" style="margin:0;font-size:15px">${NM[p]}</p>`;
@@ -678,7 +950,7 @@ ${miss.length?`<div class="card"><div style="font-weight:800;margin-bottom:8px">
 <div style="display:flex;gap:8px;justify-content:center;margin-top:1.25rem;flex-wrap:wrap"><button id="hm">Início</button>${C.some(c=>E(c.id)>0)?'<button id="tr">Treinar erros</button>':""}${unl?`<button id="nx">Começar parte ${p+2}</button>`:""}</div>`;
 document.getElementById("hm").onclick=home;const tr=document.getElementById("tr");if(tr)tr.onclick=()=>start("t");const nx=document.getElementById("nx");if(nx)nx.onclick=()=>start(p+1,0);const mc=document.getElementById("mc");if(mc)mc.onclick=()=>start(p,k)}
 document.addEventListener("keydown",e=>{if(scr!=="lesson"||!L)return;if(e.key==="Enter"){e.preventDefault();L.ans?go():check()}else if(L.m==="ch"&&!L.ans&&/^[1-4]$/.test(e.key)&&+e.key<=L.opts.length){L.sel=+e.key-1;draw()}});
-(function(){const sid=LS.get("fe:session",null),u=users().find(x=>x.id===sid);if(u){me=u;load(u.id);home()}else auth()})();
+(function(){setCurso(CURSOS[0].id);const sid=LS.get("fe:session",null),u=users().find(x=>x.id===sid);if(u){me=u;load(u.id);cursos()}else auth()})();
 </script>
 <script>
 /* registra o service worker: e o que faz o app abrir sem internet */
