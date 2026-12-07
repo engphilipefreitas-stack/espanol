@@ -1,7 +1,7 @@
 /* Service worker: guarda o app no aparelho para abrir sem internet.
    AO ATUALIZAR O CONTEUDO, troque o numero da versao abaixo (v1 -> v2).
    E isso que faz o iPhone baixar a versao nova em vez da guardada.      */
-const VERSAO = "espanol-v2";
+const VERSAO = "espanol-v4";
 const ARQUIVOS = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
 
 self.addEventListener("install", e => {
